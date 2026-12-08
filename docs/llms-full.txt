@@ -1,6 +1,6 @@
 # FOOD LINE — full product specifications
 
-Source: https://www.allfoodmach.com/  ·  Updated 2026-11-28  ·  Contact WhatsApp +86 183 3929 5069
+Source: https://www.allfoodmach.com/  ·  Updated 2026-12-08  ·  Contact WhatsApp +86 183 3929 5069
 
 ## Multi-Lane 4-Side Seal Powder Sachet Packing Machine
 URL: https://www.allfoodmach.com/products/multi-lane-4-side-seal-powder-packing-machine/
@@ -217,7 +217,7 @@ FAQ:
 URL: https://www.allfoodmach.com/products/auger-powder-vertical-packing-machine/
 Models: FL-V420P / FL-V520P
 
-Screw feeder → auger filler → vertical bagger for coffee powder, milk powder, flour, starch, spices, protein and chemical powders, with dust-controlled filling.
+Screw feeder → servo auger filler → vertical bagger for coffee powder, milk powder, flour, starch, spices, protein and chemical powders, with dust-controlled filling.
 
 Applications: Coffee powder, milk powder, flour, milk-tea powder, starch, seasoning powder, chilli powder, protein powder, detergent, putty and construction powder, chemical powder.
 
@@ -254,6 +254,8 @@ FAQ:
   A: Optional nitrogen flushing displaces oxygen in the pillow or gusset bag before sealing, while dust extraction and an anti-drip auger keep coffee grounds out of the heat-seal area.
 - Q: What bag volumes and warranty are included on the FL-V420P and FL-V520P?
   A: Standard frames handle up to 2.5 L (FL-V420P) and 4.3 L (FL-V520P), with a large-dose auger version for 1–5 kg bags. Both models include an 18-month warranty (wear parts excluded) and lifetime technical support.
+- Q: What makes a servo auger filler better for coffee powder than a cup filler?
+  A: Ground coffee and instant coffee powder vary in bulk density and cling to surfaces. A servo auger filler meters by screw revolution with a hopper agitator, holding typical accuracy within ±1 % above 100 g (±1–2 g below 100 g) while limiting dust around the heat seal.
 
 ## Vertical Sachet Liquid Packaging Machine (Liquid & Paste VFFS)
 URL: https://www.allfoodmach.com/products/liquid-paste-vertical-packing-machine/
@@ -293,6 +295,8 @@ FAQ:
   A: SUS304 suits neutral oils, honey and water-based drinks. For salty, acidic or corrosive sauces such as vinegar, soy sauce, chilli paste or liquid detergent, we recommend SUS316L contact parts.
 - Q: Can the vertical sachet liquid packaging machine pack heated thick pastes?
   A: Yes. Adding an optional heated, stirred hopper keeps thick sauces, sesame paste or hot-pot base uniform and flowing smoothly into the piston pump.
+- Q: How fast can the sauce pouch filling machine switch between fill weights or sauces?
+  A: Tool-free quick-release piston pump parts speed up washdown between flavours, while PLC recipes store bag length and temperature settings for fast changeover across 10–3000 ml sachets.
 
 ## Automated Pouch Packaging Equipment (8-Station Rotary)
 URL: https://www.allfoodmach.com/products/premade-pouch-packing-machine/
@@ -375,6 +379,8 @@ FAQ:
   A: Yes. An automatic sorting/feeding line receives products from your oven, cooling or moulding line, aligns them and feeds the wrapper — single-layer or stacked.
 - Q: How does the flow wrapper prevent empty bags and cut products?
   A: Fibre-optic sensors detect product length and position in real time; when no product arrives the film feed waits, and servo synchronisation prevents end-seal jaws from cutting through misaligned items.
+- Q: Does the high-speed horizontal flow wrapper support North American voltage?
+  A: Standard frames run 220 V 50/60 Hz (2.8–4.7 kW), and we custom-build to 110 V 60 Hz or 3-phase 220/380/415/440 V 50/60 Hz for US, Canadian and export plants at no or little extra cost.
 
 ## Automatic Liquid & Sauce Bottle Filling and Capping Line
 URL: https://www.allfoodmach.com/products/liquid-filling-capping-line/

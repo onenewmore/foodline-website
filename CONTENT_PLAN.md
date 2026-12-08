@@ -50,3 +50,4 @@ Only use specs that exist in `data.py`. When published, move the line to the log
 | 2026-11-28 | A | /applications/protein-powder-packing-solutions/ ("protein powder packing machine") |
 | 2026-11-28 | A | /applications/ketchup-sauce-sachet-packing-solutions/ ("ketchup sachet packing machine") |
 | 2026-11-28 | G | /blog/buying-packing-machine-from-china/ ("buy packing machine from China") |
+| 2026-12-08 | A | /applications/food-packaging-line/ ("food packaging line", "food packaging machine manufacturer") |

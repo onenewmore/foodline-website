@@ -442,7 +442,14 @@ HOME_APP_LINKS = {
         ("vertical sachet liquid packaging machine", "products/liquid-paste-vertical-packing-machine"),
         ("liquid filling and capping line", "products/liquid-filling-capping-line"),
     ],
+    "food-packaging-line": [
+        ("vertical form fill seal system", "products/vertical-form-fill-seal-packing-machine"),
+        ("check weigher machine", "products/packing-machine-auxiliary-equipment"),
+    ],
 }
+
+def trust_bar():
+    return '<ul class="trust-bar" aria-label="Key buyer assurances"><li>Free sample test with video</li><li>110 / 220 / 380–440 V (50/60 Hz)</li><li>SUS304 / SUS316L build</li><li>18-month warranty · 24 h quote</li></ul>'
 
 def _inline_links(pg, items):
     return " · ".join(f'<a href="{pg.rel(target)}">{E(label)}</a>' for label, target in items)
@@ -468,7 +475,7 @@ def build_home():
 <section class="hero"><div class="wrap">
 <div><span class="eyebrow">Packing machine manufacturer · China</span>
 <h1>Automatic Packing Machines &amp; Turnkey Packaging Lines</h1>
-<p class="lead">{E(B)} builds <a href="{pg.rel("products")}">automatic packing machines</a> and <a href="{pg.rel("products/vertical-form-fill-seal-packing-machine")}">vertical form fill seal system</a> lines — plus stick-pack, sachet, <a href="{pg.rel("products/premade-pouch-packing-machine")}">automated pouch packaging equipment</a>, flow-wrap and <a href="{pg.rel("products/packing-machine-auxiliary-equipment")}">check weigher machine</a> modules — tested with your product before shipment.</p>
+<p class="lead">{E(B)} builds <a href="{pg.rel("products")}">automatic packing machines</a>, <a href="{pg.rel("products/vertical-form-fill-seal-packing-machine")}">vertical form fill seal system</a> units and complete <a href="{pg.rel("applications/food-packaging-line")}">food packaging line</a> systems — plus stick-pack, sachet, <a href="{pg.rel("products/premade-pouch-packing-machine")}">automated pouch packaging equipment</a>, flow-wrap and <a href="{pg.rel("products/packing-machine-auxiliary-equipment")}">check weigher machine</a> modules — tested with your product before shipment.</p>
 <div class="cta-row"><a class="btn btn-primary" href="#quote">Get a free quote in 24 h</a><a class="btn btn-ghost" href="{pg.rel("products")}">Browse machines</a></div>
 <ul class="ticks"><li>Free sample test with video</li><li>SUS304 / 316L food-grade build</li><li>Voltage built to your country</li><li>18-month warranty &amp; on-site installation</li></ul>
 </div>
@@ -537,8 +544,9 @@ def build_products_hub():
         ("Are FOOD LINE packing machines built with SUS304/316L and covered by warranty?", "Yes. Food-contact parts are built in SUS304 stainless steel, with SUS316L optional for salty, acidic or corrosive products. Every machine is run-tested with your sample before shipment and backed by an 18-month warranty (wear parts excluded) plus lifetime technical support."),
     ]
     body = crumbs_html(pg, [("Home", ""), ("Products", "products")]) + f'''
-<section style="padding-bottom:12px"><div class="wrap prose"><h1>Automatic Packing Machines &amp; Vertical Form Fill Seal System</h1>
-<div class="answer"><p>{E(B)} manufactures {len(PRODUCTS)} automatic packing machines across {len(CATEGORIES)} equipment categories: multi-lane sachet and stick-pack machines, our <a href="{pg.rel("products/vertical-form-fill-seal-packing-machine")}">vertical form fill seal system</a>, <a href="{pg.rel("products/premade-pouch-packing-machine")}">automated pouch packaging equipment</a>, horizontal flow wrappers, bottle filling lines, 25 kg bagging lines and <a href="{pg.rel("products/packing-machine-auxiliary-equipment")}">check weigher machines</a>. Built in SUS304 / SUS316L with an 18-month warranty.</p></div></div></section>
+<section style="padding-bottom:12px"><div class="wrap"><div class="prose"><h1>Automatic Packing Machines &amp; Vertical Form Fill Seal System</h1>
+<div class="answer"><p>{E(B)} manufactures {len(PRODUCTS)} automatic packing machines across {len(CATEGORIES)} equipment categories: multi-lane sachet and stick-pack machines, our <a href="{pg.rel("products/vertical-form-fill-seal-packing-machine")}">vertical form fill seal system</a>, <a href="{pg.rel("products/premade-pouch-packing-machine")}">automated pouch packaging equipment</a>, horizontal flow wrappers, bottle filling lines, 25 kg bagging lines and <a href="{pg.rel("products/packing-machine-auxiliary-equipment")}">check weigher machines</a>. Built in SUS304 / SUS316L with an 18-month warranty.</p></div></div>
+<div class="cta-row"><a class="btn btn-primary" href="#quote">Get a free quote in 24 h</a><a class="btn btn-ghost" href="{wa_link("Automatic packing machine quote")}" rel="nofollow" data-track="whatsapp_products_hub">WhatsApp us</a></div>{trust_bar()}</div></section>
 {blocks}<section class="alt" style="padding:36px 0"><div class="wrap prose"><h2>FAQ about our automatic packing machines</h2>{faq_html(hub_faqs)}</div></section>
 <section><div class="wrap">{quote_form(pg)}</div></section>'''
     schema = [crumbs_ld([("Home", ""), ("Products", "products/")]),
@@ -562,7 +570,7 @@ def build_category(c):
     body = crumbs_html(pg, [("Home", ""), ("Products", "products"), (c["short"], "products/" + c["slug"])]) + f'''
 <section style="padding-bottom:24px"><div class="wrap split"><div><h1>{E(c["name"])}</h1>
 <div class="answer"><p>{E(c["summary"])}</p></div><p>{E(c["intro"])}</p>
-<a class="btn btn-primary" href="#quote">Ask for a recommendation</a></div>
+<div class="cta-row"><a class="btn btn-primary" href="#quote">Ask for a recommendation</a><a class="btn btn-ghost" href="{wa_link(c["name"])}" rel="nofollow" data-track="whatsapp_category">WhatsApp us</a></div>{trust_bar()}</div>
 <div class="hero-img">{img_tag(pg, c["img"], c["name"], eager=True)}</div></div></section>
 <section class="alt" style="padding:40px 0"><div class="wrap"><h2>Models in this range</h2><div class="grid g3" style="margin-top:20px">{cards}</div>
 <h3 style="margin-top:36px">Quick comparison</h3><div class="tbl"><table><thead><tr><th>Machine</th><th>Models</th><th>Highlight</th><th>Highlight</th></tr></thead><tbody>{rows}</tbody></table></div></div></section>
@@ -624,6 +632,7 @@ def build_product(p):
 <p style="font-size:1.08rem;color:var(--ink-2)">{E(p["lead"])}</p>
 <dl class="facts">{facts}</dl>
 <div class="cta-row"><a class="btn btn-primary" href="#quote">Get price &amp; recommendation</a><a class="btn btn-ghost" href="{wa_link(p["name"]+" ("+p["models"]+")")}" rel="nofollow" data-track="whatsapp_product">WhatsApp us</a></div>
+{trust_bar()}
 </div></div></div>
 <section class="alt" style="padding:48px 0"><div class="wrap prose">
 <div class="answer"><p><strong>At a glance:</strong> {E(answer)}</p></div>
@@ -655,7 +664,8 @@ def build_applications():
     pg = Page("applications")
     cards = "".join(f'''<a class="card" href="{pg.rel("applications/"+a["slug"])}"><div class="ph">{img_tag(pg, a["img"], a["name"])}</div><div class="bd"><h3>{E(a["name"])}</h3><p>{E(a["lead"])}</p><span class="more">See solutions →</span></div></a>''' for a in APPLICATIONS)
     body = crumbs_html(pg, [("Home", ""), ("Applications", "applications")]) + f'''<section><div class="wrap"><h1>Packaging Solutions by Product</h1>
-<div class="answer prose"><p>Pick your product to see which packing machines, dosing systems and pack formats fit — powder, protein powder, snacks and granules, liquids, ketchup sachets and sauces, bakery and candy, frozen food, coffee and milk tea, spices, chips and sugar.</p></div>
+<div class="answer prose"><p>Pick your product to see which packing machines, dosing systems and complete <a href="{pg.rel("applications/food-packaging-line")}">food packaging line</a> layouts fit — powder, protein powder, snacks and granules, liquids, ketchup sachets and sauces, bakery and candy, frozen food, coffee and milk tea, spices, chips and sugar.</p></div>
+<div class="cta-row"><a class="btn btn-primary" href="#quote">Get a free quote in 24 h</a><a class="btn btn-ghost" href="{pg.rel("applications/food-packaging-line")}">Turnkey food packaging line</a></div>{trust_bar()}
 <div class="grid g4" style="margin-top:24px">{cards}</div></div></section><section style="padding-top:0"><div class="wrap">{quote_form(pg)}</div></section>'''
     schema = [crumbs_ld([("Home", ""), ("Applications", "applications/")]),
               {"@type": "ItemList", "name": "Packaging solutions by product", "numberOfItems": len(APPLICATIONS),
@@ -674,7 +684,7 @@ def build_applications():
             extra = f'<section style="padding:24px 0 48px"><div class="wrap prose">{secs}{fq}</div></section>'
         body = crumbs_html(pg, [("Home", ""), ("Applications", "applications"), (a["name"], path)]) + f'''
 <section style="padding-bottom:24px"><div class="wrap split"><div><h1>{E(a["name"])}</h1><div class="answer"><p>{E(a["lead"])}</p></div><p>{E(a["body"])}</p>
-<a class="btn btn-primary" href="#quote">Send your product details</a></div><div class="hero-img">{img_tag(pg, a["img"], a["name"], eager=True)}</div></div></section>
+<div class="cta-row"><a class="btn btn-primary" href="#quote">Send your product details</a><a class="btn btn-ghost" href="{wa_link(a["name"])}" rel="nofollow" data-track="whatsapp_app">WhatsApp us</a></div>{trust_bar()}</div><div class="hero-img">{img_tag(pg, a["img"], a["name"], eager=True)}</div></div></section>
 {extra}
 <section class="alt" style="padding:40px 0"><div class="wrap"><h2>Recommended machines</h2><div class="grid g3" style="margin-top:20px">{cards}</div></div></section>
 <section><div class="wrap">{quote_form(pg)}</div></section>'''
