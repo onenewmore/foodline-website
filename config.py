@@ -25,10 +25,10 @@ SITE = {
     # Form handler. An empty string sends the inquiry to WhatsApp instead.
     "form_endpoint": "https://formspree.io/f/xeagpnad",
     "social": {                                   # leave "" to hide
-        "youtube": "",
+        "youtube": "https://www.youtube.com/@imachinery",
         "linkedin": "",
         "facebook": "https://www.facebook.com/iPackagingMachinery",
-        "tiktok": "",
+        "tiktok": "https://www.tiktok.com/@ooing.id",
     },
     "ga4_id": "",                                 # e.g. "G-XXXXXXX" (optional)
     "gsc_verification": "Kw0Ekz1OnfjNr2fJEOH_3IvDQDqApKTcwWfG01cfKCY",                       # Google Search Console meta token
