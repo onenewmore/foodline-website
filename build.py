@@ -731,7 +731,7 @@ def build_contact():
 {"<h2>Factory address</h2><address style='font-style:normal'>"+E(LEGAL)+"<br>"+E(SITE["address"])+"</address>" if has(SITE["address"]) else ""}
 <p class="muted">Factory visits are welcome — contact us on WhatsApp to arrange a time.</p></div>
 <div>{quote_form(pg, heading="Send your inquiry")}</div></div></section>'''
-    write(pg, layout(pg, f"Contact {B} — Request a Packing Machine Quote", f"Contact {B} for a packing machine quotation: {CONTACT_TXT}. Reply within 24 hours with configuration, layout and price.", body,
+    write(pg, layout(pg, f"Contact {B} — Request a Packing Machine Quote", f"Contact {B} for a packing machine quotation: {CONTACT_TXT}. Reply within 24 hours.", body,
           [crumbs_ld([("Home", ""), ("Contact", "contact/")]), {"@type": "ContactPage", "name": "Contact", "about": {"@id": ORG_ID}}], active="contact"))
 
 def post_sections(body):

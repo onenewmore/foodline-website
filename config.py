@@ -8,7 +8,7 @@ SITE = {
     "legal_name": "[Your Company Legal Name Co., Ltd.]",
     "domain": "https://www.allfoodmach.com",         # final domain, no trailing slash
     "tagline": "Automatic Packing Machines & Complete Packaging Lines",
-    "email": "",                                  # leave "" until a sales mailbox is ready
+    "email": "sales@allfoodmach.com",                 # sales mailbox ready (Cloudflare + Gmail + Resend, verified 2026-12-10)
     "phone": "+86 183 3929 5069",                # displayed + tel: link
     "whatsapp": "8618339295069",                 # digits only, for wa.me link
     "wechat": "[WeChat ID]",
@@ -27,11 +27,11 @@ SITE = {
     "social": {                                   # leave "" to hide
         "youtube": "",
         "linkedin": "",
-        "facebook": "",
+        "facebook": "https://www.facebook.com/iPackagingMachinery",
         "tiktok": "",
     },
     "ga4_id": "",                                 # e.g. "G-XXXXXXX" (optional)
     "gsc_verification": "Kw0Ekz1OnfjNr2fJEOH_3IvDQDqApKTcwWfG01cfKCY",                       # Google Search Console meta token
     "bing_verification": "",
-    "lastmod": "2026-12-08",
+    "lastmod": "2026-12-10",
 }
