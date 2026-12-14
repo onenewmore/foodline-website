@@ -6,7 +6,7 @@ Only use specs that exist in `data.py`. When published, move the line to the log
 
 ## Backlog (priority order)
 - [ ] G · `10-head-vs-14-head-multihead-weigher` · "10 head vs 14 head multihead weigher" · 10- vs 14-head choice is already covered in /blog/multi-head-weigher-packaging-system/; publish a separate page only if a shorter comparison is still wanted
-- [ ] A · `nuts-dried-fruit-packing-solutions` · "nuts packing machine" · weigher + VFFS, premade zipper pouch, jar line, nitrogen
+- [x] A · `nuts-dried-fruit-packing-solutions` · "nuts packing machine" · weigher + VFFS, premade zipper pouch, jar line, nitrogen
 - [ ] A · `honey-stick-packing-solutions` · "honey stick packing machine" · multi-lane liquid stick with pump, heated hopper
 - [ ] G · `3-side-vs-4-side-vs-back-seal-sachet` · "3 side seal vs 4 side seal sachet"
 - [ ] A · `rice-grain-beans-packing-solutions` · "rice packing machine 1kg 5kg 25kg" · linear weigher VFFS FL-V730/V900, 25 kg bagging line
@@ -51,3 +51,4 @@ Only use specs that exist in `data.py`. When published, move the line to the log
 | 2026-11-28 | A | /applications/ketchup-sauce-sachet-packing-solutions/ ("ketchup sachet packing machine") |
 | 2026-11-28 | G | /blog/buying-packing-machine-from-china/ ("buy packing machine from China") |
 | 2026-12-08 | A | /applications/food-packaging-line/ ("food packaging line", "food packaging machine manufacturer") |
+| 2026-12-14 | A | /applications/nuts-dried-fruit-packing-solutions/ ("nuts packing machine") |
