@@ -100,7 +100,8 @@ a.card:hover,article.card:hover{border-color:var(--accent);transform:translateY(
 .card .card-links{font-size:.86rem;line-height:1.5;color:var(--muted);margin-top:4px}
 .card .card-links a{color:var(--accent);font-weight:600;text-underline-offset:2px}
 .card .more{margin-top:auto;padding-top:8px;color:var(--accent);font-weight:700;font-size:.9rem;text-decoration:none}
-.noimg{color:var(--muted);font:600 .9rem var(--font-h);text-align:center}
+.noimg{color:var(--muted);font:600 .9rem var(--font-h);text-align:center;padding:16px;line-height:1.4}
+.noimg small{display:block;font-weight:500;font-size:.78rem;margin-top:4px;opacity:.85}
 
 /* breadcrumb */
 .crumbs{font-size:.85rem;color:var(--muted);padding-top:16px}
@@ -137,6 +138,7 @@ thead th{background:var(--steel);color:#fff;font-family:var(--font-h)}
 tbody th{width:28%;color:var(--ink-2);font-weight:600;background:var(--paper-2)}
 tbody tr:last-child>*{border-bottom:0}
 .video-box{border-radius:14px;overflow:hidden;background:#000;max-width:880px}
+.video-box.is-portrait{max-width:400px}
 details.faq{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);margin:10px 0}
 details.faq summary{cursor:pointer;padding:16px 48px 16px 18px;font:700 1rem/1.4 var(--font-h);list-style:none;position:relative}
 details.faq summary::-webkit-details-marker{display:none}

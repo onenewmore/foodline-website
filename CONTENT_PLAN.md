@@ -52,3 +52,4 @@ Only use specs that exist in `data.py`. When published, move the line to the log
 | 2026-11-28 | G | /blog/buying-packing-machine-from-china/ ("buy packing machine from China") |
 | 2026-12-08 | A | /applications/food-packaging-line/ ("food packaging line", "food packaging machine manufacturer") |
 | 2026-12-14 | A | /applications/nuts-dried-fruit-packing-solutions/ ("nuts packing machine") |
+| 2026-12-22 | C/P/A | Catalog expansion: `/products/nicotine-pouch-packing-machine/` + `/applications/nicotine-pouch-packing-solutions/` (real video/photos), plus 3 new categories (`labeling-machines`, `capping-sealing-machines`, `coding-end-of-line-machines`) and 11 customisable filling/labeling/capping/sealing/coding draft machine pages |

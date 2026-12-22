@@ -53,7 +53,7 @@ class Page:
 
 def img_tag(pg, name, alt, cls="", eager=False, sizes=None):
     if not name:
-        return '<div class="noimg">Photo coming soon</div>'
+        return '<div class="noimg">Factory photo coming soon<small>Request real running video</small></div>'
     w, h = IMG_SIZES.get(name, (800, 800))
     load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
     return f'<img src="{pg.rel("assets/img/"+name+".webp")}" alt="{E(alt)}" width="{w}" height="{h}" {load} class="{cls}">'
@@ -189,6 +189,11 @@ CORE_NAV_LINKS = [
     ("Horizontal Flow Wrap Machine", "products/horizontal-flow-wrap-machine"),
     ("Liquid & Sauce Filling Capping Line", "products/liquid-filling-capping-line"),
     ("Granule & Powder Jar Filling Line", "products/granule-jar-filling-line"),
+    ("Nicotine Pouch Packing Machine", "products/nicotine-pouch-packing-machine"),
+    ("Piston Liquid & Paste Filler", "products/piston-liquid-paste-filling-machine"),
+    ("Round Bottle Labeling Machine", "products/round-bottle-labeling-machine"),
+    ("Automatic Screw Capper", "products/automatic-screw-capping-machine"),
+    ("Date Coding Machines", "products/date-coding-marking-machine"),
     ("Fully Automatic Granule Packaging Machine", "products/25kg-granule-bagging-line"),
     ("Check Weigher Machine & Auxiliaries", "products/packing-machine-auxiliary-equipment"),
 ]
@@ -447,16 +452,20 @@ def product_card(pg, p):
 def _product_filter_tags(p):
     text = f'{p["slug"]} {p["cat"]} {p["name"]} {p["applications"]}'.lower()
     tags = []
-    if any(k in text for k in ("powder", "flour", "coffee", "spice", "protein")):
+    if any(k in text for k in ("powder", "flour", "coffee", "spice", "protein", "nicotine", "snus")):
         tags.append("powder")
-    if any(k in text for k in ("granule", "snack", "weigher", "sugar", "nut", "chip", "stick")):
+    if any(k in text for k in ("granule", "snack", "weigher", "sugar", "nut", "chip", "stick", "nicotine", "snus")):
         tags.append("granule")
-    if any(k in text for k in ("liquid", "sauce", "paste", "ketchup", "honey", "oil")):
+    if any(k in text for k in ("liquid", "sauce", "paste", "ketchup", "honey", "oil", "juice", "vinegar")):
         tags.append("liquid")
     if "flow-wrap" in p["slug"] or any(k in text for k in ("bakery", "bread", "candy", "biscuit")):
         tags.append("solid")
-    if p["cat"] in ("filling-capping-lines", "weighing-bagging-auxiliary-equipment"):
-        tags.append("bulk")
+    if p["cat"] == "filling-capping-lines":
+        tags.append("filling")
+    if p["cat"] in ("labeling-machines", "capping-sealing-machines"):
+        tags.append("finish")
+    if p["cat"] in ("coding-end-of-line-machines", "weighing-bagging-auxiliary-equipment"):
+        tags.append("aux")
     return " ".join(tags)
 
 def catalog_card(pg, p, idx):
@@ -490,7 +499,7 @@ HOME_CAT_LINKS = {
     "multi-lane-sachet-stick-pack-machines": [
         ("multi-lane 4-side seal powder sachet machine", "products/multi-lane-4-side-seal-powder-packing-machine"),
         ("multi-lane stick pack machine", "products/multi-lane-stick-pack-machine"),
-        ("single-lane sachet machine", "products/single-lane-sachet-powder-packing-machine"),
+        ("nicotine pouch packing machine", "products/nicotine-pouch-packing-machine"),
     ],
     "vertical-form-fill-seal-machines": [
         ("vertical form fill seal machine", "products/vertical-form-fill-seal-packing-machine"),
@@ -505,12 +514,27 @@ HOME_CAT_LINKS = {
         ("horizontal flow wrap machine", "products/horizontal-flow-wrap-machine"),
     ],
     "filling-capping-lines": [
+        ("piston liquid & paste filler", "products/piston-liquid-paste-filling-machine"),
+        ("servo auger powder filler", "products/auger-powder-filling-machine"),
         ("liquid bottle filling and capping line", "products/liquid-filling-capping-line"),
-        ("granule & powder jar filling line", "products/granule-jar-filling-line"),
     ],
     "weighing-bagging-auxiliary-equipment": [
         ("fully automatic granule packaging machine", "products/25kg-granule-bagging-line"),
         ("check weigher machine", "products/packing-machine-auxiliary-equipment"),
+    ],
+    "labeling-machines": [
+        ("round bottle labeling machine", "products/round-bottle-labeling-machine"),
+        ("flat & double-side labeller", "products/flat-double-side-labeling-machine"),
+        ("shrink sleeve labeling machine", "products/shrink-sleeve-labeling-machine"),
+    ],
+    "capping-sealing-machines": [
+        ("automatic screw capper", "products/automatic-screw-capping-machine"),
+        ("induction foil sealer", "products/induction-foil-sealing-machine"),
+        ("band & can sealing machine", "products/continuous-band-can-sealing-machine"),
+    ],
+    "coding-end-of-line-machines": [
+        ("date coding machines", "products/date-coding-marking-machine"),
+        ("carton erector & case sealer", "products/carton-erector-sealing-machine"),
     ],
 }
 
@@ -562,6 +586,10 @@ HOME_APP_LINKS = {
     "food-packaging-line": [
         ("vertical form fill seal system", "products/vertical-form-fill-seal-packing-machine"),
         ("check weigher machine", "products/packing-machine-auxiliary-equipment"),
+    ],
+    "nicotine-pouch-packing-solutions": [
+        ("nicotine pouch packing machine", "products/nicotine-pouch-packing-machine"),
+        ("round bottle labeling machine", "products/round-bottle-labeling-machine"),
     ],
 }
 
@@ -658,12 +686,12 @@ def build_products_hub():
     ]
     body = f'''<section class="cat-hero"><div class="wrap">{crumbs_html(pg, [("Home", ""), ("Products", "products")])}
 <div class="prose" style="margin-top:8px"><h1>Automatic Packing Machines &amp; Vertical Form Fill Seal System</h1>
-<div class="answer"><p>{E(B)} manufactures {len(PRODUCTS)} automatic packing machines across {len(CATEGORIES)} equipment categories: multi-lane sachet and stick-pack machines, our <a href="{pg.rel("products/vertical-form-fill-seal-packing-machine")}">vertical form fill seal system</a>, <a href="{pg.rel("products/premade-pouch-packing-machine")}">automated pouch packaging equipment</a>, horizontal flow wrappers, bottle filling lines, 25 kg bagging lines and <a href="{pg.rel("products/packing-machine-auxiliary-equipment")}">check weigher machines</a>. Built in SUS304 / SUS316L with an 18-month warranty.</p></div></div>
+<div class="answer"><p>{E(B)} manufactures {len(PRODUCTS)} automatic packing, filling, labeling, capping and coding machines across {len(CATEGORIES)} equipment categories: multi-lane sachet, stick-pack and nicotine pouch machines, our <a href="{pg.rel("products/vertical-form-fill-seal-packing-machine")}">vertical form fill seal system</a>, <a href="{pg.rel("products/premade-pouch-packing-machine")}">automated pouch packaging equipment</a>, flow wrappers, standalone fillers and bottle lines, labeling and capping units, 25 kg bagging lines and <a href="{pg.rel("products/packing-machine-auxiliary-equipment")}">check weigher machines</a>. Built in SUS304 / SUS316L with an 18-month warranty.</p></div></div>
 <div class="cta-row"><a class="btn btn-primary" href="#quote">Get a free quote in 24 h</a><a class="btn btn-ghost" href="{wa_link("Automatic packing machine quote")}" rel="nofollow" data-track="whatsapp_products_hub">WhatsApp us</a></div>{trust_bar()}</div></section>
 <section style="padding:32px 0 48px"><div class="wrap"><div class="catalog-layout">{catalog_sidebar(pg, "")}
 <div class="cat-main">
 <form class="cat-search" id="cat-search-form" role="search">
-<input id="cat-q" type="search" aria-label="Search packing machines" placeholder="Search by product, model or pack type (e.g. coffee, ketchup, FL-V420, pouch)…">
+<input id="cat-q" type="search" aria-label="Search packing machines" placeholder="Search by product, model or pack type (e.g. coffee, ketchup, nicotine, labeler, FL-V420)…">
 <button class="btn btn-primary" type="submit">Search</button>
 <button class="btn btn-ghost" type="button" id="cat-reset">Reset</button>
 </form>
@@ -673,7 +701,9 @@ def build_products_hub():
 <button class="chip" type="button" data-filter="granule">Granule &amp; Snack</button>
 <button class="chip" type="button" data-filter="liquid">Liquid &amp; Sauce</button>
 <button class="chip" type="button" data-filter="solid">Solid &amp; Flow Wrap</button>
-<button class="chip" type="button" data-filter="bulk">Bottles &amp; Bulk</button>
+<button class="chip" type="button" data-filter="filling">Filling</button>
+<button class="chip" type="button" data-filter="finish">Labeling &amp; Capping</button>
+<button class="chip" type="button" data-filter="aux">Coding &amp; Auxiliary</button>
 </div>
 <div class="cat-meta"><span id="cat-count">Showing {len(PRODUCTS)} of {len(PRODUCTS)} machines</span>
 <label class="cat-sort-wrap"><span>Sort by</span><select id="cat-sort"><option value="featured">Featured</option><option value="name">Name (A–Z)</option><option value="cat">Category</option></select></label></div>
@@ -729,7 +759,9 @@ def spec_table(p):
             rows += f'<tr><th scope="row">{E(k)}</th><td colspan="{n}">{E(vals[0])}</td></tr>'
         else:
             rows += f'<tr><th scope="row">{E(k)}</th>' + "".join(f"<td>{E(v)}</td>" for v in vals) + "</tr>"
-    return f'<h2 id="specs">{E(p["short"])} technical specifications</h2><div class="tbl"><table><thead>{head}</thead><tbody>{rows}</tbody></table></div><p class="muted" style="font-size:.88rem">Speed and accuracy depend on the product, fill weight and film. Specifications may be customised.</p>'
+    note = ("Typical industry range shown — all parameters are customisable to your product, container and target output. Contact our engineers for exact drawings and a free sample test."
+            if p.get("draft_specs") else "Speed and accuracy depend on the product, fill weight and film. Specifications may be customised.")
+    return f'<h2 id="specs">{E(p["short"])} technical specifications</h2><div class="tbl"><table><thead>{head}</thead><tbody>{rows}</tbody></table></div><p class="muted" style="font-size:.88rem">{E(note)}</p>'
 
 def build_product(p):
     c = CAT[p["cat"]]
@@ -741,13 +773,15 @@ def build_product(p):
     if len(imgs) > 1:
         thumbs = '<div class="thumbs">' + "".join(
             f'<button type="button" aria-pressed="{str(i==0).lower()}" data-src="{pg.rel("assets/img/"+n+".webp")}" data-alt="{E(p["name"])} view {i+1}" aria-label="View image {i+1}">{img_tag(pg, n, "")}</button>' for i, n in enumerate(imgs)) + "</div>"
-    main_img = img_tag(pg, p["img"], p["name"] + " " + p["models"], eager=True) if p["img"] else '<div class="ph-box">Machine photo to be added<br>(see asset checklist)</div>'
+    main_img = img_tag(pg, p["img"], p["name"] + " " + p["models"], eager=True) if p["img"] else '<div class="ph-box">Factory photo coming soon<br>Request real running video &amp; spec sheet via WhatsApp or quote form</div>'
     facts = "".join(f"<div><dt>{E(k)}</dt><dd>{E(v)}</dd></div>" for k, v in p["facts"])
     feats = "".join(f"<li>{E(x)}</li>" for x in p["features"])
     video = ""
     if p.get("video"):
         v = p["video"]
-        video = f'''<h2>Video: {E(p["short"])} running test</h2><div class="video-box"><video controls preload="none" playsinline poster="{pg.rel("assets/img/"+v["poster"]+".webp")}" width="1280" height="720"><source src="{pg.rel("assets/video/"+v["file"])}" type="video/mp4"></video></div><p class="muted">{E(v["desc"])}</p>'''
+        vcls = "video-box is-portrait" if v.get("portrait") else "video-box"
+        vw, vh = ("720", "1280") if v.get("portrait") else ("1280", "720")
+        video = f'''<h2>Video: {E(p["short"])} running test</h2><div class="{vcls}"><video controls preload="none" playsinline poster="{pg.rel("assets/img/"+v["poster"]+".webp")}" width="{vw}" height="{vh}"><source src="{pg.rel("assets/video/"+v["file"])}" type="video/mp4"></video></div><p class="muted">{E(v["desc"])}</p>'''
     related = [x for x in PRODUCTS if x["cat"] == p["cat"] and x["slug"] != p["slug"]][:3]
     if len(related) < 3:
         related += [x for x in PRODUCTS if x["slug"] != p["slug"] and x not in related][:3 - len(related)]

@@ -533,6 +533,408 @@ FAQ:
 - Q: Can FOOD LINE auxiliary equipment integrate with an existing packing machine?
   A: Yes. Conveyors, Z-type bucket elevators, check weigher machines, metal detectors and coders can be matched to your existing bagger height, speed and electrical supply (220/380 V, 50/60 Hz).
 
+## Nicotine Pouch & Snus Packing Machine (2–4 Lanes)
+URL: https://www.allfoodmach.com/products/nicotine-pouch-packing-machine/
+Models: FL-NP2 / FL-NP4
+
+Forms, fills and seals tobacco-free nicotine pouches, snus and oral powder/granule sachets on 2 or 4 lanes with heat-sealable non-woven fleece and inline dust extraction.
+
+Applications: Tobacco-free nicotine pouches, white snus, herbal oral pouches, micro-granule and moisture-conditioned powder sachets.
+
+Features:
+- Twin or multi-outlet stainless steel conical hopper with precision pneumatic/servo micro-dosing.
+- Heat-sealable non-woven fleece / filter-paper forming collars for neat back-seal oral pouches.
+- Integrated dust-extraction manifold at the cross-sealing zone keeps fine powder out of the seal.
+- PLC touch screen with independent PID temperature controllers for vertical and horizontal jaws.
+- Optional inline moisture/flavour dosing, date coder, check weigher and automatic tin/can filling line.
+
+| Spec | FL-NP2 (2-lane) | FL-NP4 (4-lane, custom) |
+|---|---|---|
+| Lanes | 2 lanes | 4 lanes |
+| Typical fill weight | 0.3–1.5 g (customisable) | 0.3–1.5 g (customisable) |
+| Typical output | 40–80 pouches/min | 80–160 pouches/min |
+| Pouch size (typical) | W 14–20 × L 28–38 mm (custom) | W 14–20 × L 28–38 mm (custom) |
+| Suitable materials | Nicotine pouch blend, white snus, herbal oral micro-powder & granules | Nicotine pouch blend, white snus, herbal oral micro-powder & granules |
+| Metering / dosing method | Precision volumetric slide / micro-auger dosing (custom to blend) | Precision volumetric slide / micro-auger dosing (custom to blend) |
+| Roll film / fleece | Heat-sealable non-woven fleece or filter paper | Heat-sealable non-woven fleece or filter paper |
+| Contact material | SUS304 stainless steel (SUS316L optional) | SUS304 stainless steel (SUS316L optional) |
+| Power / air (typical) | 220 V 50/60 Hz · 0.6 MPa compressed air | 220 V 50/60 Hz · 0.6 MPa compressed air |
+
+Options: Optional moisture/flavour micro-sprayer, ultrasonic or ribbed heat-sealing jaws, vacuum feeder, rotary tin/can filler, check weigher and date coder.
+
+FAQ:
+- Q: Can the nicotine pouch machine handle different pouch widths and lengths?
+  A: Yes. Forming collars and cross-seal/cut settings are matched to your target pouch dimensions (typically 14–20 mm wide by 28–38 mm long) and can be customised.
+- Q: How do you keep fine nicotine blend powder from contaminating the non-woven seal?
+  A: As shown in our factory running test, an integrated vacuum dust-extraction hood sits directly beside the cross-sealing jaws to capture stray fines before jaw closure.
+- Q: Can it connect to a tin or can filling and labeling line?
+  A: Yes. Finished pouches can discharge onto a conveyor feeding an automatic pouch counter, tin/can filler, <a href="../round-bottle-labeling-machine/">round container labeling machine</a> and date coder.
+- Q: Can I send my pouch blend and non-woven fleece for a sample test?
+  A: Yes. Send your blend and roll fleece to our workshop; we run a free test on the 2-lane frame and send back video and sample pouches for inspection.
+
+## Piston Liquid & Paste Filling Machine (1–6 Heads)
+URL: https://www.allfoodmach.com/products/piston-liquid-paste-filling-machine/
+Models: FL-PF1 / FL-PF2 / FL-PF4 / FL-PF6
+
+Volumetric servo piston filler from single-head tabletop/semi-auto units up to 6-head automatic conveyor lines for viscous sauces, honey, oil, shampoo and cream.
+
+Applications: Tomato ketchup, chilli sauce, honey, peanut butter, edible oil, jam, hand sanitiser, shampoo, cream and chemical pastes.
+
+Features:
+- Servo-driven volumetric piston cylinders deliver repeatable dosing across thin and thick fluids.
+- Diving bottom-up anti-drip nozzles prevent foaming on detergent and stringing on honey or sauce.
+- No-bottle-no-fill photoelectric interlock avoids spills on automatic conveyor models.
+- Quick-clamp tri-clover fittings allow fast disassembly and CIP-friendly washdown.
+
+| Spec | FL-PF1 / PF2 (Semi-auto) | FL-PF4 (4-head auto) | FL-PF6 (6-head auto) |
+|---|---|---|---|
+| Filling heads | 1 or 2 heads | 4 heads | 6 heads |
+| Fill volume (custom) | 10–1000 ml / 100–5000 ml | 50–1000 ml / 200–5000 ml | 50–1000 ml |
+| Typical speed | 10–25 bottles/min | 25–45 bottles/min | 40–70 bottles/min |
+| Suitable materials | Sauces, honey, paste, edible oil, shampoo, cream & detergent | Sauces, honey, paste, edible oil, shampoo, cream & detergent | Sauces, honey, paste, edible oil, shampoo, cream & detergent |
+| Metering / dosing method | Volumetric piston cylinder (pneumatic or servo-driven) | Volumetric piston cylinder (pneumatic or servo-driven) | Volumetric piston cylinder (pneumatic or servo-driven) |
+| Contact material | SUS304 stainless steel (SUS316L for acidic/salty sauces) | SUS304 stainless steel (SUS316L for acidic/salty sauces) | SUS304 stainless steel (SUS316L for acidic/salty sauces) |
+| Power / air (typical) | 220 V 50/60 Hz · 0.6 MPa | 220/380 V 50/60 Hz · 0.6 MPa | 220/380 V 50/60 Hz · 0.6 MPa |
+
+Options: Pressurised or jacketed heated hopper with agitator, rotary valve for sauces with particles, drip tray and explosion-proof electrics.
+
+FAQ:
+- Q: Can a piston filler handle sauces with chilli seeds or diced vegetables?
+  A: Yes. We fit a large-bore rotary valve and wide-bore anti-drip nozzles sized to your maximum solid particle diameter.
+- Q: How do you stop foaming when filling liquid soap or detergent?
+  A: Servo diving nozzles descend to the bottle bottom and rise smoothly as the liquid level climbs, reducing splash and air entrainment.
+- Q: Can a 4-head piston filler expand later or link to a capper?
+  A: Yes. Automatic FL-PF4 and FL-PF6 frames use standard stainless slat conveyors that link directly to our cappers, induction sealers and labellers.
+
+## Servo Auger Powder Filling Machine (Semi-Auto & Inline)
+URL: https://www.allfoodmach.com/products/auger-powder-filling-machine/
+Models: FL-AF1 / FL-AF2
+
+Standalone semi-automatic and inline conveyor servo auger filler for dosing 5 g to 5 kg of coffee, milk powder, protein, spices or flour into jars, cans and bags.
+
+Applications: Milk powder, protein powder, ground coffee, spice blends, flour, cocoa, matcha, baking powder and pharmaceutical/chemical powders.
+
+Features:
+- Servo motor drives the auger screw for repeatable revolution-based volumetric dosing.
+- Horizontal split or quick-open hopper allows tool-free cleaning between powder SKUs.
+- Slow-speed hopper agitator breaks bridges in cohesive or slightly oily powders.
+- Optional inline check-weigher feedback loop adjusts auger turns automatically.
+
+| Spec | FL-AF1 (Semi-auto) | FL-AF2 (Inline auto + conveyor) |
+|---|---|---|
+| Operation | Manual container / bag placement + foot pedal | Automatic conveyor indexing + sensor gating |
+| Fill weight range | 5–5000 g (matched auger tooling) | 10–2000 g (customisable) |
+| Typical speed | 15–40 fills/min (operator dependent) | 20–50 jars/cans/min |
+| Suitable materials | Coffee, milk powder, protein, spices, flour, starch & chemical powder | Coffee, milk powder, protein, spices, flour, starch & chemical powder |
+| Metering / dosing method | Servo-driven auger screw with hopper agitator | Servo-driven auger screw with hopper agitator |
+| Contact material | SUS304 stainless steel (SUS316L optional) | SUS304 stainless steel (SUS316L optional) |
+| Power (typical) | 220/380 V 50/60 Hz, ≈1.5–2.5 kW | 220/380 V 50/60 Hz, ≈2.5–3.5 kW |
+
+Options: Load-cell weight feedback, dust-suction shroud, vacuum/screw powder feeder, vibrating settle station and can/jar star-wheel indexing.
+
+FAQ:
+- Q: How many auger screw sizes do I need for 50 g and 500 g jars?
+  A: Each auger pitch covers a practical fill window; typically two quick-change auger sets cover 50 g and 500 g cleanly.
+- Q: Does the semi-auto auger filler include dust control?
+  A: Yes, we can fit a dust-collection collar around the discharge funnel and connect an industrial dust collector for fine flour or whey protein.
+- Q: Can the FL-AF2 inline auger filler connect to an induction sealer and labeller?
+  A: Yes. The stainless slat conveyor links directly to our <a href="../automatic-screw-capping-machine/">screw capper</a>, <a href="../induction-foil-sealing-machine/">induction foil sealer</a> and <a href="../round-bottle-labeling-machine/">round bottle labeller</a>.
+
+## Pump & Overflow Liquid Bottle Filling Machine (4–8 Heads)
+URL: https://www.allfoodmach.com/products/overflow-pump-liquid-filling-machine/
+Models: FL-LP4 / FL-LP6 / FL-LP8
+
+Inline multi-head pump and constant-level overflow liquid filler for low-viscosity beverages, vinegar, soy sauce, essential oils and clear bottles.
+
+Applications: Drinking water, still juice, vinegar, soy sauce, cooking wine, liquid fertiliser, glass cleaner, essential oils and pharmaceuticals.
+
+Features:
+- Choice of sanitary gear/rotor pump, servo peristaltic pump (zero cross-contamination) or level-overflow nozzles.
+- Overflow filling keeps liquid height visually uniform across clear glass or PET bottles.
+- PLC touch screen stores fill time/volume per bottle SKU for rapid changeover without mechanical pistons.
+- Slat conveyor with pneumatic bottle-gating cylinders and drip-catching gutter.
+
+| Spec | FL-LP4 (4-head) | FL-LP6 (6-head) | FL-LP8 (8-head) |
+|---|---|---|---|
+| Filling heads | 4 heads | 6 heads | 8 heads |
+| Typical speed | 25–40 bottles/min | 35–60 bottles/min | 50–80+ bottles/min |
+| Fill range (custom) | 50–5000 ml | 50–5000 ml | 50–2000 ml |
+| Suitable materials | Water, still juice, vinegar, soy sauce, wine, sanitizer & thin oils | Water, still juice, vinegar, soy sauce, wine, sanitizer & thin oils | Water, still juice, vinegar, soy sauce, wine, sanitizer & thin oils |
+| Metering / dosing method | Gear/rotor pump, servo peristaltic pump or level-overflow nozzles | Gear/rotor pump, servo peristaltic pump or level-overflow nozzles | Gear/rotor pump, servo peristaltic pump or level-overflow nozzles |
+| Contact material | SUS304 / SUS316L stainless steel & food-grade silicone/PTFE | SUS304 / SUS316L stainless steel & food-grade silicone/PTFE | SUS304 / SUS316L stainless steel & food-grade silicone/PTFE |
+| Power / air (typical) | 220 V 50/60 Hz · 0.6 MPa | 220/380 V 50/60 Hz · 0.6 MPa | 220/380 V 50/60 Hz · 0.6 MPa |
+
+Options: CIP spray manifold, anti-foam diving nozzles, heated supply tank, automatic capper and shrink sleeve or wrap-around labeller.
+
+FAQ:
+- Q: When should I choose overflow filling over pump or piston filling?
+  A: Choose overflow filling when bottling thin liquids into transparent bottles where every bottle on the shelf must show the exact same liquid height despite minor glass volume tolerances.
+- Q: Is a peristaltic pump head available for pharmaceuticals or cosmetics?
+  A: Yes. Peristaltic pump heads isolate the liquid inside disposable silicone tubing so switching flavours or sterile batches takes minutes.
+- Q: Can the FL-LP series handle corrosive cleaners or salty soy sauce?
+  A: Yes. Specify SUS316L or corrosion-resistant PTFE/PP wetted manifolds when requesting a quote.
+
+## Automatic Round Bottle Wrap-Around Labeling Machine
+URL: https://www.allfoodmach.com/products/round-bottle-labeling-machine/
+Models: FL-LB100 / FL-LB200
+
+Applies single wrap-around or dual front-and-back self-adhesive labels onto cylindrical glass jars, PET bottles, tin cans and plastic tubs at 25–150 bottles/min.
+
+Applications: Sauce jars, honey jars, beverage bottles, spice cans, supplement tubs, wine bottles and cylindrical cosmetic containers.
+
+Features:
+- Three-roller wrap-around station or sponge-belt rolling ensures bubble-free, wrinkle-free label adhesion.
+- Optional orientation sensor locates bottle seams or handles for precise front-and-back positioning.
+- Photoelectric bottle & label gap sensors prevent missed or double-fed labels.
+- Integrates smoothly inline with fillers and cappers or runs standalone with feeding/collecting turntables.
+
+| Spec | FL-LB100 (Standard) | FL-LB200 (High-speed / Positioning) |
+|---|---|---|
+| Typical speed | 25–60 bottles/min | 60–150 bottles/min |
+| Labeling accuracy | ±1.0 mm | ±0.8–1.0 mm |
+| Bottle diameter (custom) | Ø 25–110 mm | Ø 30–120 mm |
+| Label size (custom) | L 20–300 × H 15–140 mm | L 20–320 × H 15–160 mm |
+| Suitable materials | Glass jars, PET/HDPE bottles, tin cans & cylindrical tubs | Glass jars, PET/HDPE bottles, tin cans & cylindrical tubs |
+| Labeling method | Wrap-around rolling belt | Servo wrap-around + optional orientation sensor |
+| Power (typical) | 220 V 50/60 Hz, ≈0.8–1.2 kW | 220 V 50/60 Hz, ≈1.2–1.8 kW |
+
+Options: Ultrasonic clear-label sensor, TTO/ribbon date coder, bottle feeding turntable, rotary collection table and tamper-evident top seal.
+
+FAQ:
+- Q: Can the round bottle labeller apply both a front label and a separate back label?
+  A: Yes. With dual-label mode and a positioning sensor or twin-roller station, it applies both front and back labels in one pass.
+- Q: What label roll core diameter is supported?
+  A: Standard unwinders fit 76 mm (3-inch) paper cores with outer roll diameters up to about 280–300 mm.
+- Q: Does it work on tapered bottles or tin cans?
+  A: Straight cylindrical cans and bottles run on the standard unit; slightly tapered containers can use an angled rolling sponge belt.
+
+## Flat Surface & Double-Side Labeling Machine
+URL: https://www.allfoodmach.com/products/flat-double-side-labeling-machine/
+Models: FL-LB300F / FL-LB300D
+
+Labels flat pouches, cartons and tray lids from above (FL-LB300F) or applies simultaneous front-and-back labels onto square, oval and flat bottles (FL-LB300D).
+
+Applications: Premade stand-up pouches, folded cartons, clam-shell trays, square sauce bottles, oval shampoo bottles and flat jerrycans.
+
+Features:
+- FL-LB300F top-flat labeller applies labels smoothly onto empty premade pouches, cards and carton tops.
+- FL-LB300D dual-head labeller uses synchronised side-alignment chains to label both sides of flat/oval bottles simultaneously.
+- Top hold-down belt stabilises lightweight plastic bottles during label wipe-down.
+- Optional wrap-around belt lets FL-LB300D also label round bottles on the same frame.
+
+| Spec | FL-LB300F (Top / Flat) | FL-LB300D (Double-side) |
+|---|---|---|
+| Application | Top/flat surface of pouches, boxes & trays | Front & back of flat, square & oval bottles |
+| Typical speed | 30–120 pcs/min | 30–100 bottles/min |
+| Labeling accuracy | ±1.0 mm | ±1.0 mm |
+| Product width / thickness | W 40–250 mm (custom) | Thickness 25–120 mm (custom) |
+| Label size (custom) | L 20–250 × H 15–150 mm | L 20–280 × H 15–160 mm |
+| Power (typical) | 220 V 50/60 Hz, ≈0.8 kW | 220 V 50/60 Hz, ≈1.5 kW |
+
+Options: Automatic pouch/card friction feeder (pager), round-bottle wrap-around attachment, clear-label ultrasonic sensor and TTO/ribbon coder.
+
+FAQ:
+- Q: Can the FL-LB300D double-side labeller also label round bottles?
+  A: Yes. By adding the optional wrap-around belt station, the same machine handles square, oval, flat and round bottles.
+- Q: Can the top-flat labeller separate stacked premade pouches automatically?
+  A: Yes, an optional friction-wheel pouch pager separates empty flat pouches one by one onto the conveyor before labeling.
+- Q: What prevents skewed labels on tall flat detergent or sauce bottles?
+  A: Dual synchronised side-alignment chains square every bottle before it enters the top hold-down belt and twin peel heads.
+
+## Automatic Shrink Sleeve Labeling Machine & Steam/Electric Tunnel
+URL: https://www.allfoodmach.com/products/shrink-sleeve-labeling-machine/
+Models: FL-SL150 / FL-SL250
+
+Applies full-body or tamper-evident cap-neck PVC/PETG/OPS shrink sleeves onto round, contoured and square bottles followed by a steam or hot-air shrink tunnel.
+
+Applications: Beverage bottles, yoghurt drinks, sauce bottles, edible oil bottles, jar tamper-evident neck bands and contoured containers.
+
+Features:
+- Servo-driven mandrel feed and rotary multi-blade cutter deliver clean, square sleeve cuts.
+- Adjustable brush-down wheel positions sleeves accurately at body or cap-neck height.
+- Choice of electric hot-air tunnel (compact, no boiler needed) or steam tunnel (even shrink on contoured bottles).
+- Bottle-spacing screw maintains steady bottle pitch at high line speeds.
+
+| Spec | FL-SL150 (Standard) | FL-SL250 (High-speed) |
+|---|---|---|
+| Typical speed | 80–150 bottles/min | 150–250 bottles/min |
+| Container diameter | Ø 28–125 mm (custom mandrel) | Ø 28–125 mm (custom mandrel) |
+| Sleeve cut length | 30–250 mm | 30–280 mm |
+| Suitable materials | PVC, PETG & OPS shrink sleeve roll film (0.035–0.07 mm) | PVC, PETG & OPS shrink sleeve roll film (0.035–0.07 mm) |
+| Tunnel options | Electric hot-air or steam shrink tunnel | Steam or multi-zone electric tunnel |
+| Power (typical) | 220/380 V, ≈2.5 kW (applicator) + tunnel | 220/380 V, ≈3.5 kW (applicator) + tunnel |
+
+Options: Stainless steel steam generator, perforation unit for easy tear-off neck bands, dry-off air knife and bottle-spacing screw.
+
+FAQ:
+- Q: What information do you need to size a shrink sleeve mandrel?
+  A: We need your bottle diameter/drawings, sleeve lay-flat width, cut length and whether the sleeve covers the full body or only the cap neck.
+- Q: Is a boiler required if I choose an electric shrink tunnel?
+  A: No. An electric hot-air shrink tunnel plugs into 3-phase power without a steam boiler, while steam tunnels pair with a compact electric steam generator.
+- Q: Can one sleeve applicator handle both 250 ml and 500 ml bottles?
+  A: Yes, by swapping the central mandrel and adjusting guide rails and sleeve-length recipes on the touch screen.
+
+## Automatic Screw, Pump & Vacuum Capping Machine
+URL: https://www.allfoodmach.com/products/automatic-screw-capping-machine/
+Models: FL-CP4 / FL-CP6 / FL-CPV
+
+Sorts, feeds and tightens screw caps, trigger sprayers, pump dispensers and metal twist-off lug caps with adjustable torque or vacuum-chamber sealing.
+
+Applications: Plastic screw caps, flip-top caps, lotion pumps, dropper caps, aluminium ROPP caps and twist-off lug caps on glass sauce jars.
+
+Features:
+- Inline 4-wheel / 6-wheel capper handles fast size changes across round and flat bottles without star wheels.
+- Chuck / servo torque capper suits tall pump dispensers, trigger sprayers and precision torque specs.
+- FL-CPV vacuum twist-off capper evacuates headspace air before twisting metal lug caps onto glass sauce or jam jars.
+- Automatic vibratory bowl or waterfall cap elevator feeds and orients caps continuously.
+
+| Spec | FL-CP4 / CP6 (Inline wheel) | FL-CPV (Vacuum twist-off) |
+|---|---|---|
+| Cap types | Plastic screw, flip-top, sports & ROPP caps | Metal twist-off lug caps on glass jars |
+| Typical speed | 25–80 bottles/min | 20–45 jars/min |
+| Cap diameter (custom) | 18–75 mm | 38–85 mm |
+| Bottle height (custom) | 50–320 mm | 60–240 mm |
+| Cap feeding | Vibratory bowl or waterfall cap elevator | Magnetic / vibratory cap feeder |
+| Power / air (typical) | 220 V 50/60 Hz, ≈1.2–1.8 kW · 0.6 MPa | 380 V 50/60 Hz, ≈2.5–3.5 kW · 0.6 MPa |
+
+Options: Stepped cap elevator for large caps, non-scratch silicone tightening wheels, cap-presence/crooked-cap rejection sensor and steam-jet vacuum option.
+
+FAQ:
+- Q: Can an inline capper handle pump dispensers with dip tubes?
+  A: For pump dispensers with long dip tubes, we recommend a servo pick-and-place chuck capper or manual pre-insertion before the tightening wheels.
+- Q: How do you adjust tightness on plastic screw caps?
+  A: Magnetic clutches or servo torque limits on the tightening spindles prevent over-torquing and cap scuffing.
+- Q: Why use a vacuum capper for glass sauce jars?
+  A: Evacuating headspace air creates a true vacuum seal that pops the safety button down, extending shelf life on jams, sauces and pickles.
+
+## Automatic Electromagnetic Induction Foil Sealing Machine
+URL: https://www.allfoodmach.com/products/induction-foil-sealing-machine/
+Models: FL-IS150 / FL-IS200
+
+Non-contact electromagnetic induction sealer bonds aluminum foil liners onto plastic or glass bottle mouths through the closed screw cap for tamper-evident freshness.
+
+Applications: Peanut butter, milk powder, protein tubs, honey, spices, edible oils, vitamins, agrochemicals and lubricating oils.
+
+Features:
+- Non-contact induction heating seals cleanly through closed PP/PE/HDPE caps without touching the bottle.
+- Height-adjustable mobile stainless stand rolls straight over existing filling and capping conveyors.
+- Available with flat or tunnel induction coils matched to cap diameter (15–130 mm).
+- Optional missing-foil sensor and pneumatic pusher reject unsealed bottles automatically.
+
+| Spec | FL-IS150 (Air-cooled) | FL-IS200 (Water-cooled) |
+|---|---|---|
+| Sealing diameter (custom) | Ø 15–80 mm | Ø 20–130 mm |
+| Typical line speed | 20–80 bottles/min | 40–150 bottles/min |
+| Cooling system | Built-in forced air cooling | Closed-loop water cooling unit |
+| Container types | PET, HDPE, PP & glass containers with plastic caps | PET, HDPE, PP & glass containers with plastic caps |
+| Power (typical) | 220 V 50/60 Hz, 1.5–2.5 kW | 220 V 50/60 Hz, 2.5–4.0 kW |
+
+Options: Conveyor belt integration, missing-aluminum-foil detector with pneumatic rejector, no-cap alarm and bottle-jam interlock.
+
+FAQ:
+- Q: Can an induction foil sealer work on metal caps?
+  A: No. Electromagnetic induction heats metal directly, so standard induction foil sealing works only with non-metallic (plastic) screw caps.
+- Q: Can it seal wide-mouth protein powder or peanut butter jars?
+  A: Yes. Specify your cap diameter (up to 130 mm) so we fit a wide tunnel or custom-width induction coil.
+- Q: How do we verify every jar actually has a foil liner?
+  A: Add the optional missing-foil sensor downstream of the sealing tunnel; any jar without a bonded aluminum liner is automatically rejected.
+
+## Continuous Band Sealer & Automatic Tin Can Seamer
+URL: https://www.allfoodmach.com/products/continuous-band-can-sealing-machine/
+Models: FL-BS900 / FL-CS40
+
+Two dedicated closing solutions: horizontal/vertical continuous band sealers for premade pouches and PE bags, plus automatic double-seam can seamers for tin and PET cans.
+
+Applications: Premade coffee pouches, snack bags, frozen food bags, milk-powder tin cans, nut PET cans, tea canisters and pet-food tins.
+
+Features:
+- FL-BS900 continuous band sealer runs horizontal (flat packs) or vertical (tall/liquid-filled bags) with PID temperature control.
+- Optional embossing/ink wheel coder prints expiry dates directly inside the band-sealing strip.
+- FL-CS40 can seamer uses 4-roller stationary-can seaming so powders or liquids inside do not spill during spinning.
+- Optional vacuum + nitrogen flushing on FL-CS40 keeps roasted coffee, nuts and milk powder fresh.
+
+| Spec | FL-BS900 (Continuous band) | FL-CS40 (Auto can seamer) |
+|---|---|---|
+| Container / package | Premade pouches, PE, PP & foil bags | Tinplate, aluminium, PET & paper cans |
+| Typical speed | 0–12 m/min conveyor speed | 25–45 cans/min |
+| Seal / seam size | Seal width 6–12 mm (adjustable) | Can Ø 45–130 mm, H 50–200 mm (custom) |
+| Vacuum / N2 option | Optional gas-flush / vacuum nozzle | Optional vacuum + nitrogen flush chamber |
+| Power (typical) | 220 V 50/60 Hz, ≈0.8–1.2 kW | 220/380 V 50/60 Hz, ≈1.5–2.2 kW |
+
+Options: Heavy-duty bag conveyor (up to 5–10 kg bags) for FL-BS900; automatic lid feeder and vacuum/nitrogen chamber for FL-CS40.
+
+FAQ:
+- Q: Can the continuous band sealer handle thick aluminium foil or gusseted coffee bags?
+  A: Yes. Extended heating blocks and PID temperature control seal multi-layer foil laminates, PE bags and gusseted pouches.
+- Q: Can one FL-CS40 can seamer run two different can diameters?
+  A: Yes, by swapping the seaming chuck and base plate for each lid diameter; height adjusts in minutes.
+- Q: Does the can seamer work on clear PET cans with aluminium easy-open ends?
+  A: Yes. The 4-roller orbiting seaming head closes both metal cans and PET plastic cans fitted with aluminium easy-open (EOE) lids.
+
+## TTO, CIJ Inkjet & Laser Date Coding Machines
+URL: https://www.allfoodmach.com/products/date-coding-marking-machine/
+Models: FL-CDT / FL-CDI / FL-CDL
+
+Prints batch numbers, production/expiry dates, QR codes and barcodes onto packaging film, labels, bottles, cans and cartons — integrated onto any FOOD LINE machine.
+
+Applications: Roll film on VFFS/flow wrappers, self-adhesive labels, glass/PET bottles, metal cans, pouches and shipping cartons.
+
+Features:
+- FL-CDT thermal transfer overprinter (TTO) prints crisp 300 dpi text, logos and QR codes on flat film before bag forming.
+- FL-CDI continuous inkjet (CIJ) prints non-contact onto curved bottles, jar caps, cans and cartons on moving conveyors.
+- FL-CDL flying laser marker (CO2 for paper/film/PET, Fiber for metal/HDPE) marks permanently without ink or ribbon consumables.
+- Supplied with mounting brackets and encoder synchronisation when ordered with FOOD LINE packers or labellers.
+
+| Spec | FL-CDT (TTO) | FL-CDI (CIJ Inkjet) | FL-CDL (Flying Laser) |
+|---|---|---|---|
+| Best surface | Flat roll film & labels | Curved bottles, cans & cartons | High-speed film, bottles & metal |
+| Consumables | Thermal transfer ribbon | Ink + solvent makeup | Zero ink/ribbon consumables |
+| Print resolution / lines | 300 dpi, variable text/QR | 1–5 lines, barcodes | Permanent micro-etching / QR |
+| Typical line speed | Synchronised up to ~200+ ppm | Up to ~200+ m/min | High-speed continuous fly marking |
+| Power (typical) | 110/220 V 50/60 Hz | 110/220 V 50/60 Hz | 220 V 50/60 Hz |
+
+Options: Multi-lane TTO traversing bracket (for 2–16 lane sachet machines), fume extractor for laser coding and food-grade ink options.
+
+FAQ:
+- Q: Can one TTO printer print across multiple lanes on a stick-pack or sachet machine?
+  A: Yes. A programmable traversing bracket steps a single TTO printhead across 2 to 8 lanes, or multiple heads print simultaneously on wider webs.
+- Q: Which laser wavelength works on PET bottles vs tin cans?
+  A: CO2 or UV lasers mark PET bottles, paper cartons and laminated films cleanly; fiber lasers are used for bare metal cans and dark HDPE plastics.
+- Q: Do you install and wire the coder before shipping my packing machine?
+  A: Yes. When ordered together, we fabricate the mounting bracket, wire the print trigger/encoder and test the date code during your FAT video.
+
+## Automatic Carton Erector & Top/Bottom Case Sealer
+URL: https://www.allfoodmach.com/products/carton-erector-sealing-machine/
+Models: FL-CE12 / FL-CS20
+
+Automatically opens and bottom-tapes flat RSC cardboard cartons (FL-CE12) and folds/tape-seals filled cartons top and bottom (FL-CS20) at the end of your line.
+
+Applications: Shipping cartons for snack bags, coffee pouches, sauce bottles, spice jars, stick-pack display boxes and 1–5 kg bags.
+
+Features:
+- FL-CE12 vacuum-suction carton erector stores flat RSC blanks in an inclined magazine, forms the box and seals bottom flaps.
+- FL-CS20 side-belt or top/bottom-belt drive tapes filled cartons smoothly with automatic top-flap folding.
+- Quick manual crank adjustment adapts width and height in minutes across multiple carton sizes.
+- Can connect to roller conveyors, carton check weighers, inkjet coders and case strappers.
+
+| Spec | FL-CE12 (Carton Erector) | FL-CS20 (Flap-Fold Case Sealer) |
+|---|---|---|
+| Function | Pick blank, open box & bottom tape | Fold top flaps & top/bottom tape seal |
+| Typical speed | 10–15 cartons/min | 15–25 cartons/min |
+| Carton size (typical) | L 200–450 × W 150–400 × H 100–350 mm | L 200–600 × W 150–500 × H 120–500 mm |
+| Tape width | 48 / 60 mm (72 mm optional) | 48 / 60 mm (72 mm optional) |
+| Power / air (typical) | 220 V 50/60 Hz · 0.6 MPa | 220 V 50/60 Hz · 0.6 MPa |
+
+Options: Hot-melt glue sealing instead of BOPP tape, stainless steel washdown frame, outfeed gravity/powered roller conveyor and case strapping machine.
+
+FAQ:
+- Q: Can the carton erector and case sealer run both narrow and wide shipping boxes?
+  A: Yes. Each frame adjusts across a wide carton length, width and height range via simple handwheels.
+- Q: Is hot-melt glue closing available instead of BOPP adhesive tape?
+  A: Yes. Both the carton erector and case sealer can be fitted with a hot-melt glue applicator for export retail cartons.
+- Q: What compressed air is needed for the vacuum carton erector?
+  A: Typically 0.6 MPa clean dry compressed air for the vacuum cups and flap-folding cylinders.
+
 ## General FAQ
 - Q: What information do you need to quote a packing machine?
   A: Five things: (1) the product and its form — powder, granule, liquid or solid; (2) weight or volume per pack; (3) required speed in packs per minute or per day; (4) pack type and size — sachet, stick, pillow bag, gusset bag, premade zipper pouch, bottle; and (5) your voltage (e.g. 220 V 1-phase or 380/415/440 V 3-phase, 50/60 Hz). Photos of a sample pack help a lot.
