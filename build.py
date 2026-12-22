@@ -19,6 +19,22 @@ EMAIL = SITE["email"] if has(SITE["email"]) else ""
 LEGAL = SITE["legal_name"] if has(SITE["legal_name"]) else SITE["brand"]
 CONTACT_TXT = (f"email {EMAIL}, " if EMAIL else "") + f"WhatsApp {SITE['phone']}"
 
+def email_off(fragment):
+    """Stop Cloudflare Email Address Obfuscation rewriting this HTML into /cdn-cgi/ links.
+
+    Cloudflare leaves emails in <head>, JSON-LD <script>, and most attributes alone,
+    but rewrites visible addresses and mailto: hrefs. Those rewritten hrefs are
+    /cdn-cgi/l/email-protection#… ; crawlers drop the fragment and request
+    /cdn-cgi/l/email-protection, which 404s. Wrapping with Cloudflare's documented
+    comments keeps the real mailto: link in the HTML Ahrefs and other bots fetch.
+    """
+    return f"<!--email_off-->{fragment}<!--/email_off-->"
+
+def email_link():
+    if not EMAIL:
+        return ""
+    return email_off(f'<a href="mailto:{E(EMAIL)}">{E(EMAIL)}</a>')
+
 CAT = {c["slug"]: c for c in CATEGORIES}
 PROD = {p["slug"]: p for p in PRODUCTS}
 SITEMAP = []
@@ -210,7 +226,7 @@ def header(pg, active=""):
             lis_parts.append(f'<li><a href="{pg.rel(p)}"{cur}>{n}</a></li>')
     lis = "".join(lis_parts)
     return f'''<a class="skip" href="#main">Skip to content</a>
-<div class="topbar"><div class="wrap"><span>Factory-direct packing machines · Free sample testing</span>{f'<a href="mailto:{EMAIL}">{EMAIL}</a>' if EMAIL else ""}<a href="https://wa.me/{SITE["whatsapp"]}" rel="nofollow">WhatsApp {E(SITE["phone"])}</a></div></div>
+<div class="topbar"><div class="wrap"><span>Factory-direct packing machines · Free sample testing</span>{email_link()}<a href="https://wa.me/{SITE["whatsapp"]}" rel="nofollow">WhatsApp {E(SITE["phone"])}</a></div></div>
 <header class="site"><div class="wrap">
 <a class="logo" href="{pg.rel("")}" aria-label="{E(B)} home">{LOGO_SVG}<span>{E(B)}</span></a>
 <button class="menu-btn" aria-expanded="false" aria-controls="mainnav" onclick="var n=document.getElementById('mainnav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">Menu</button>
@@ -225,7 +241,7 @@ def footer(pg, topic="your packing machine"):
 <div><a class="logo" href="{pg.rel("")}" style="color:#fff">{LOGO_SVG}<span>{E(B)}</span></a>
 <p style="margin-top:14px">{E(SITE["tagline"])} — powder, granule, liquid and solid product packing, from single machines to turnkey lines.</p>
 <address style="font-style:normal">{E(LEGAL)}<br>{E(SITE["address"])+"<br>" if has(SITE["address"]) else "China<br>"}
-{f'Email: <a href="mailto:{EMAIL}">{EMAIL}</a><br>' if EMAIL else ""}Tel / WhatsApp: <a href="tel:{SITE["phone"].replace(" ","")}">{E(SITE["phone"])}</a>{"<br>WeChat: "+E(SITE["wechat"]) if has(SITE["wechat"]) else ""}</address>{social_html()}</div>
+{f'Email: {email_link()}<br>' if EMAIL else ""}Tel / WhatsApp: <a href="tel:{SITE["phone"].replace(" ","")}">{E(SITE["phone"])}</a>{"<br>WeChat: "+E(SITE["wechat"]) if has(SITE["wechat"]) else ""}</address>{social_html()}</div>
 <div><h3>Categories</h3><ul><li><a href="{pg.rel("products")}">All Packing Machines</a></li>{cats}</ul></div>
 <div><h3>Core Machines</h3><ul>{machines}</ul></div>
 <div><h3>Applications</h3><ul>{apps}</ul></div>
@@ -894,7 +910,7 @@ def build_faq():
 def build_contact():
     pg = Page("contact")
     body = crumbs_html(pg, [("Home", ""), ("Contact", "contact")]) + f'''<section><div class="wrap split" style="align-items:start">
-<div><h1>Contact us &amp; get a quote</h1><div class="answer"><p>{f'Email <a href="mailto:{EMAIL}">{EMAIL}</a> or ' if EMAIL else "Message us on "}WhatsApp <a href="https://wa.me/{SITE["whatsapp"]}" rel="nofollow">{E(SITE["phone"])}</a>. We reply within 24 hours (Mon–Sat, GMT+8).</p></div>
+<div><h1>Contact us &amp; get a quote</h1><div class="answer"><p>{f'Email {email_link()} or ' if EMAIL else "Message us on "}WhatsApp <a href="https://wa.me/{SITE["whatsapp"]}" rel="nofollow">{E(SITE["phone"])}</a>. We reply within 24 hours (Mon–Sat, GMT+8).</p></div>
 <h2>To quote quickly, please tell us</h2><ol><li>Product name and form (powder / granule / liquid / solid) — a photo helps</li><li>Weight or volume per pack</li><li>Required speed (packs per minute or per day)</li><li>Pack type and size (sachet, stick, pillow bag, zipper pouch, bottle…)</li><li>Voltage, phase and frequency at your factory</li><li>Budget and target delivery date (optional)</li></ol>
 {"<h2>Factory address</h2><address style='font-style:normal'>"+E(LEGAL)+"<br>"+E(SITE["address"])+"</address>" if has(SITE["address"]) else ""}
 <p class="muted">Factory visits are welcome — contact us on WhatsApp to arrange a time.</p></div>
@@ -1156,8 +1172,8 @@ def build_txt():
             "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot", "Applebot-Extended", "DuckDuckBot", "YandexBot", "Baiduspider", "Bytespider", "CCBot", "meta-externalagent"]
     r = "# Search engines and AI assistants are welcome to crawl this site.\n"
     for b in bots:
-        r += f"User-agent: {b}\nAllow: /\n\n"
-    r += "User-agent: *\nAllow: /\nDisallow: /thank-you/\n\nSitemap: " + url("sitemap.xml") + "\n"
+        r += f"User-agent: {b}\nAllow: /\nDisallow: /cdn-cgi/\n\n"
+    r += "User-agent: *\nAllow: /\nDisallow: /thank-you/\nDisallow: /cdn-cgi/\n\nSitemap: " + url("sitemap.xml") + "\n"
     open(os.path.join(OUT, "robots.txt"), "w").write(r)
 
     # sitemap.xml with image entries

@@ -27,7 +27,8 @@ To update: edit `config.py` / `data.py`, run `./publish.sh` (build + checks + re
 - Canonical, hreflang (en + x-default, ready for more languages), Open Graph / Twitter cards
 - Breadcrumb navigation and internal linking (category ↔ product ↔ application ↔ related)
 - Spec tables as real HTML `<table>`, image `alt`, width/height, WebP, lazy loading → good Core Web Vitals
-- `sitemap.xml` with image entries, `robots.txt`, 404 page, cache headers (`_headers`)
+- `sitemap.xml` with image entries, `robots.txt` (disallows `/thank-you/` and `/cdn-cgi/`), 404 page, cache headers (`_headers`)
+- Rendered `mailto:` links wrapped in Cloudflare `<!--email_off-->` comments so Email Address Obfuscation cannot rewrite them into `/cdn-cgi/l/email-protection` 404s
 
 **Structured data (JSON-LD)**: Organization, WebSite, Product (+ additionalProperty specs, no prices), BreadcrumbList, FAQPage only where the page shows that FAQ, VideoObject, ItemList on the product and application hubs, CollectionPage, BlogPosting, AboutPage, ContactPage.
 

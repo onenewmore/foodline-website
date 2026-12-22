@@ -15,6 +15,8 @@ Goal: more qualified visitors from Google, Bing and AI assistants, and more What
 
 Never edit `docs/` or `dist/` by hand — they are generated.
 
+Cloudflare Email Address Obfuscation rewrites visible emails and `mailto:` links into `/cdn-cgi/l/email-protection#…`. Crawlers drop the fragment and hit a 404, which tanks Ahrefs Site Audit. `build.py` wraps every rendered mailto link in `<!--email_off-->` … `<!--/email_off-->` and `robots.txt` disallows `/cdn-cgi/`. JSON-LD stays plain JSON (Cloudflare does not rewrite `<script>`). Do not strip those comments.
+
 ## Publish workflow
 ```bash
 # 1. edit data.py / build.py / assets

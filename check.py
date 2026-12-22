@@ -297,6 +297,15 @@ for dirpath, _, files in os.walk(DIST):
         text = re.sub(r"<script.*?</script>|<style.*?</style>", "", s, flags=re.S)
         for ph in re.findall(r"\[[A-Za-z][^\]<>\"]{1,80}\]", re.sub(r"<[^>]+>", " ", text)):
             errors.append(f"{rel}: visible placeholder {ph}")
+        if "/cdn-cgi/" in s:
+            errors.append(f"{rel}: HTML contains /cdn-cgi/ (Cloudflare email obfuscation or challenge path)")
+        email = SITE.get("email") or ""
+        if email and "[" not in email:
+            stripped = re.sub(r"<!--email_off-->.*?<!--/email_off-->", "", s, flags=re.S)
+            if f"mailto:{email}" in stripped:
+                errors.append(f"{rel}: mailto:{email} is not wrapped in <!--email_off--> … <!--/email_off-->")
+            if f'href="mailto:{email}"' in s and f'<!--email_off--><a href="mailto:{email}">' not in s:
+                errors.append(f"{rel}: mailto link missing Cloudflare email_off comments")
         if 'name="robots" content="noindex' not in s and rel != "404.html":
             t = re.search(r"<title>(.*?)</title>", s, re.S).group(1)
             d = re.search(r'<meta name="description" content="(.*?)">', s, re.S).group(1)
@@ -339,6 +348,20 @@ for req in ("favicon.ico", "apple-touch-icon.png", "assets/favicon.svg", "assets
             "robots.txt", "sitemap.xml", "llms.txt", "llms-full.txt"):
     if not os.path.exists(os.path.join(DIST, req)):
         errors.append(f"missing {req}")
+robots_path = os.path.join(DIST, "robots.txt")
+if os.path.exists(robots_path):
+    robots_txt = open(robots_path, encoding="utf-8").read()
+    if "Disallow: /cdn-cgi/" not in robots_txt:
+        errors.append("robots.txt: missing Disallow: /cdn-cgi/")
+    if "Disallow: /thank-you/" not in robots_txt:
+        errors.append("robots.txt: missing Disallow: /thank-you/")
+    groups = robots_txt.split("User-agent:")[1:]
+    if not groups:
+        errors.append("robots.txt: no User-agent groups")
+    for g in groups:
+        if "Disallow: /cdn-cgi/" not in g:
+            agent = g.strip().splitlines()[0].strip()
+            errors.append(f"robots.txt: User-agent {agent} is missing Disallow: /cdn-cgi/")
 app_hub = os.path.join(DIST, "applications", "index.html")
 if os.path.exists(app_hub) and '"@type":"ItemList"' not in open(app_hub, encoding="utf-8").read():
     errors.append("applications/index.html: missing ItemList JSON-LD")

@@ -1,63 +1,83 @@
 # Search engines and AI assistants are welcome to crawl this site.
 User-agent: Googlebot
 Allow: /
+Disallow: /cdn-cgi/
 
 User-agent: Bingbot
 Allow: /
+Disallow: /cdn-cgi/
 
 User-agent: GPTBot
 Allow: /
+Disallow: /cdn-cgi/
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /cdn-cgi/
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /cdn-cgi/
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /cdn-cgi/
 
 User-agent: Claude-SearchBot
 Allow: /
+Disallow: /cdn-cgi/
 
 User-agent: Claude-User
 Allow: /
+Disallow: /cdn-cgi/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /cdn-cgi/
 
 User-agent: Perplexity-User
 Allow: /
+Disallow: /cdn-cgi/
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /cdn-cgi/
 
 User-agent: Applebot
 Allow: /
+Disallow: /cdn-cgi/
 
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /cdn-cgi/
 
 User-agent: DuckDuckBot
 Allow: /
+Disallow: /cdn-cgi/
 
 User-agent: YandexBot
 Allow: /
+Disallow: /cdn-cgi/
 
 User-agent: Baiduspider
 Allow: /
+Disallow: /cdn-cgi/
 
 User-agent: Bytespider
 Allow: /
+Disallow: /cdn-cgi/
 
 User-agent: CCBot
 Allow: /
+Disallow: /cdn-cgi/
 
 User-agent: meta-externalagent
 Allow: /
+Disallow: /cdn-cgi/
 
 User-agent: *
 Allow: /
 Disallow: /thank-you/
+Disallow: /cdn-cgi/
 
 Sitemap: https://www.allfoodmach.com/sitemap.xml
