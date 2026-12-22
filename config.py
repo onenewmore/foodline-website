@@ -33,5 +33,5 @@ SITE = {
     "ga4_id": "",                                 # e.g. "G-XXXXXXX" (optional)
     "gsc_verification": "Kw0Ekz1OnfjNr2fJEOH_3IvDQDqApKTcwWfG01cfKCY",                       # Google Search Console meta token
     "bing_verification": "",
-    "lastmod": "2026-12-14",
+    "lastmod": "2026-12-22",
 }

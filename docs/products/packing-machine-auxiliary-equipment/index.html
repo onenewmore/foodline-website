@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png" sizes="180x180">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/style.css?v=2026-12-14">
+<link rel="stylesheet" href="../../assets/style.css?v=2026-12-22">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","Manufacturer"],"@id":"https://www.allfoodmach.com/#organization","name":"FOOD LINE","url":"https://www.allfoodmach.com/","logo":{"@type":"ImageObject","url":"https://www.allfoodmach.com/assets/logo.png","contentUrl":"https://www.allfoodmach.com/assets/logo.png","width":512,"height":512},"image":"https://www.allfoodmach.com/assets/logo.png","telephone":"+86 183 3929 5069","contactPoint":{"@type":"ContactPoint","contactType":"sales","telephone":"+86 183 3929 5069","url":"https://www.allfoodmach.com/contact/","availableLanguage":["English","Chinese"],"areaServed":"Worldwide","email":"sales@allfoodmach.com"},"description":"FOOD LINE designs and manufactures automatic packing machines and complete packaging lines for powder, granules, liquids and solid products.","areaServed":"Worldwide","knowsAbout":["packing machine","vertical form fill seal machine","multihead weigher","stick pack machine","sachet packing machine","premade pouch packing machine","flow wrap machine","filling and capping line"],"email":"sales@allfoodmach.com","sameAs":["https://www.youtube.com/@imachinery","https://www.facebook.com/iPackagingMachinery","https://www.tiktok.com/@ooing.id"]},{"@type":"ProductModel","@id":"https://www.allfoodmach.com/products/packing-machine-auxiliary-equipment/#product","name":"Check Weigher Machine, Weighers, Conveyors & Auxiliary Equipment","description":"Complete the line: check weigher machines, multihead and linear weighers, elevators, metal detectors, coding and utilities — supplied and tested together with your packing machine.","sku":"FL auxiliary series","mpn":"FL auxiliary series","model":"FL auxiliary series","material":"SUS304 / SUS316L food-grade stainless steel","category":"Bulk Bagging Lines & Auxiliary Equipment","brand":{"@type":"Brand","name":"FOOD LINE"},"manufacturer":{"@id":"https://www.allfoodmach.com/#organization"},"url":"https://www.allfoodmach.com/products/packing-machine-auxiliary-equipment/","image":["https://www.allfoodmach.com/assets/img/large-powder.webp"],"additionalProperty":[{"@type":"PropertyValue","name":"Weighers","value":"10/14-head, 4-head & 2-head linear"},{"@type":"PropertyValue","name":"Elevators","value":"Z-type, incline, big-bucket, chain-bucket"},{"@type":"PropertyValue","name":"Feeders","value":"Screw, vacuum, vibratory bowl"},{"@type":"PropertyValue","name":"Inspection","value":"Check weigher, metal detector, combo"},{"@type":"PropertyValue","name":"Coding","value":"Ribbon, TTO, inkjet, laser"},{"@type":"PropertyValue","name":"Utilities","value":"Air compressor, N₂ generator"},{"@type":"PropertyValue","name":"Material","value":"SUS304 / SUS316L food-grade stainless steel"},{"@type":"PropertyValue","name":"Warranty","value":"18-month machine warranty (wear parts excluded) with lifetime technical support"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.allfoodmach.com/"},{"@type":"ListItem","position":2,"name":"Products","item":"https://www.allfoodmach.com/products/"},{"@type":"ListItem","position":3,"name":"Bagging & Auxiliary","item":"https://www.allfoodmach.com/products/weighing-bagging-auxiliary-equipment/"},{"@type":"ListItem","position":4,"name":"Check Weigher Machine & Auxiliaries","item":"https://www.allfoodmach.com/products/packing-machine-auxiliary-equipment/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need a check weigher?","acceptedAnswer":{"@type":"Answer","text":"If you sell by weight in the EU, UK, USA or Gulf markets, a check weigher is strongly recommended to reject under-weight packs and document compliance."}},{"@type":"Question","name":"Can I combine a check weigher machine and metal detector in one unit?","acceptedAnswer":{"@type":"Answer","text":"Yes. We supply standalone check weighers, drop-through or conveyor metal detectors, and space-saving combined check weigher + metal detector units."}},{"@type":"Question","name":"How do I choose between a multihead weigher and a linear weigher?","acceptedAnswer":{"@type":"Answer","text":"Choose a 10-head or 14-head multihead weigher (1.6 L / 2.5 L buckets) for irregular or high-value products like chips, nuts and candy. Choose a 4-head or 15 L 2-head linear weigher for uniform, free-flowing granules or bulk frozen items."}},{"@type":"Question","name":"Can FOOD LINE auxiliary equipment integrate with an existing packing machine?","acceptedAnswer":{"@type":"Answer","text":"Yes. Conveyors, Z-type bucket elevators, check weigher machines, metal detectors and coders can be matched to your existing bagger height, speed and electrical supply (220/380 V, 50/60 Hz)."}}]}]}</script>
 
 </head>
@@ -143,6 +143,66 @@ document.addEventListener('click',function(e){
 document.querySelectorAll('.thumbs button').forEach(function(b){b.addEventListener('click',function(){
  var m=document.querySelector('.p-media .main img');m.src=b.dataset.src;m.alt=b.dataset.alt;
  document.querySelectorAll('.thumbs button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});});});
+document.addEventListener('click',function(e){
+ var q=e.target.closest?e.target.closest('[data-quote-machine]'):null; if(!q) return;
+ var sel=document.querySelector('form.inq select[name="machine"]'); if(!sel) return;
+ var val=q.dataset.quoteMachine;
+ for(var i=0;i<sel.options.length;i++){if(sel.options[i].text===val||sel.options[i].value===val){sel.selectedIndex=i;break;}}
+});
+if(window.matchMedia&&window.matchMedia('(max-width:960px)').matches){
+ document.querySelectorAll('details.side-box[data-side="apps"]').forEach(function(d){d.removeAttribute('open');});
+}
+(function(){
+ var grid=document.getElementById('cat-grid'); if(!grid) return;
+ var cards=Array.prototype.slice.call(grid.querySelectorAll('.pcard')), total=cards.length;
+ var qInput=document.getElementById('cat-q'), form=document.getElementById('cat-search-form');
+ var sortSel=document.getElementById('cat-sort'), countEl=document.getElementById('cat-count');
+ var emptyEl=document.getElementById('cat-empty'), chips=document.querySelectorAll('.cat-chips .chip');
+ var activeTag='all';
+ function applyCatalog(){
+  var raw=(qInput?qInput.value:'').trim().toLowerCase();
+  var tokens=raw?raw.split(/\s+/):[];
+  var visible=0;
+  cards.forEach(function(c){
+   var tags=(c.dataset.tags||'').split(' ');
+   var tagOk=activeTag==='all'||tags.indexOf(activeTag)>-1;
+   var hay=c.dataset.search||'';
+   var textOk=tokens.every(function(t){return hay.indexOf(t)>-1;});
+   var show=tagOk&&textOk;
+   c.classList.toggle('is-hidden',!show);
+   if(show) visible++;
+  });
+  if(countEl) countEl.textContent='Showing '+visible+' of '+total+' machines';
+  if(emptyEl) emptyEl.hidden=visible>0;
+ }
+ function sortCatalog(){
+  var mode=sortSel?sortSel.value:'featured';
+  var sorted=cards.slice().sort(function(a,b){
+   if(mode==='name') return a.dataset.name.localeCompare(b.dataset.name);
+   if(mode==='cat') return a.dataset.catName.localeCompare(b.dataset.catName)||(Number(a.dataset.order)-Number(b.dataset.order));
+   return Number(a.dataset.order)-Number(b.dataset.order);
+  });
+  sorted.forEach(function(c){grid.appendChild(c);});
+ }
+ function resetCatalog(){
+  if(qInput) qInput.value='';
+  activeTag='all';
+  chips.forEach(function(ch){ch.classList.toggle('is-active',ch.dataset.filter==='all');});
+  if(sortSel){sortSel.value='featured';sortCatalog();}
+  applyCatalog();
+ }
+ if(form) form.addEventListener('submit',function(e){e.preventDefault();applyCatalog();});
+ if(qInput) qInput.addEventListener('input',applyCatalog);
+ if(sortSel) sortSel.addEventListener('change',sortCatalog);
+ chips.forEach(function(ch){ch.addEventListener('click',function(){
+  activeTag=ch.dataset.filter||'all';
+  chips.forEach(function(x){x.classList.toggle('is-active',x===ch);});
+  applyCatalog();
+ });});
+ var r1=document.getElementById('cat-reset'), r2=document.getElementById('cat-empty-reset');
+ if(r1) r1.addEventListener('click',resetCatalog);
+ if(r2) r2.addEventListener('click',resetCatalog);
+})();
 </script>
 </body>
 </html>

@@ -312,6 +312,66 @@ document.addEventListener('click',function(e){
 document.querySelectorAll('.thumbs button').forEach(function(b){b.addEventListener('click',function(){
  var m=document.querySelector('.p-media .main img');m.src=b.dataset.src;m.alt=b.dataset.alt;
  document.querySelectorAll('.thumbs button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});});});
+document.addEventListener('click',function(e){
+ var q=e.target.closest?e.target.closest('[data-quote-machine]'):null; if(!q) return;
+ var sel=document.querySelector('form.inq select[name="machine"]'); if(!sel) return;
+ var val=q.dataset.quoteMachine;
+ for(var i=0;i<sel.options.length;i++){if(sel.options[i].text===val||sel.options[i].value===val){sel.selectedIndex=i;break;}}
+});
+if(window.matchMedia&&window.matchMedia('(max-width:960px)').matches){
+ document.querySelectorAll('details.side-box[data-side="apps"]').forEach(function(d){d.removeAttribute('open');});
+}
+(function(){
+ var grid=document.getElementById('cat-grid'); if(!grid) return;
+ var cards=Array.prototype.slice.call(grid.querySelectorAll('.pcard')), total=cards.length;
+ var qInput=document.getElementById('cat-q'), form=document.getElementById('cat-search-form');
+ var sortSel=document.getElementById('cat-sort'), countEl=document.getElementById('cat-count');
+ var emptyEl=document.getElementById('cat-empty'), chips=document.querySelectorAll('.cat-chips .chip');
+ var activeTag='all';
+ function applyCatalog(){
+  var raw=(qInput?qInput.value:'').trim().toLowerCase();
+  var tokens=raw?raw.split(/\s+/):[];
+  var visible=0;
+  cards.forEach(function(c){
+   var tags=(c.dataset.tags||'').split(' ');
+   var tagOk=activeTag==='all'||tags.indexOf(activeTag)>-1;
+   var hay=c.dataset.search||'';
+   var textOk=tokens.every(function(t){return hay.indexOf(t)>-1;});
+   var show=tagOk&&textOk;
+   c.classList.toggle('is-hidden',!show);
+   if(show) visible++;
+  });
+  if(countEl) countEl.textContent='Showing '+visible+' of '+total+' machines';
+  if(emptyEl) emptyEl.hidden=visible>0;
+ }
+ function sortCatalog(){
+  var mode=sortSel?sortSel.value:'featured';
+  var sorted=cards.slice().sort(function(a,b){
+   if(mode==='name') return a.dataset.name.localeCompare(b.dataset.name);
+   if(mode==='cat') return a.dataset.catName.localeCompare(b.dataset.catName)||(Number(a.dataset.order)-Number(b.dataset.order));
+   return Number(a.dataset.order)-Number(b.dataset.order);
+  });
+  sorted.forEach(function(c){grid.appendChild(c);});
+ }
+ function resetCatalog(){
+  if(qInput) qInput.value='';
+  activeTag='all';
+  chips.forEach(function(ch){ch.classList.toggle('is-active',ch.dataset.filter==='all');});
+  if(sortSel){sortSel.value='featured';sortCatalog();}
+  applyCatalog();
+ }
+ if(form) form.addEventListener('submit',function(e){e.preventDefault();applyCatalog();});
+ if(qInput) qInput.addEventListener('input',applyCatalog);
+ if(sortSel) sortSel.addEventListener('change',sortCatalog);
+ chips.forEach(function(ch){ch.addEventListener('click',function(){
+  activeTag=ch.dataset.filter||'all';
+  chips.forEach(function(x){x.classList.toggle('is-active',x===ch);});
+  applyCatalog();
+ });});
+ var r1=document.getElementById('cat-reset'), r2=document.getElementById('cat-empty-reset');
+ if(r1) r1.addEventListener('click',resetCatalog);
+ if(r2) r2.addEventListener('click',resetCatalog);
+})();
 </script>"""
 
 def layout(pg, title, desc, body, schema=None, active="", og_img="fl-cover", og_type="website", noindex=False, canonical=True):
@@ -383,6 +443,48 @@ def write(pg, content):
 def product_card(pg, p):
     return f'''<a class="card" href="{pg.rel("products/"+p["slug"])}"><div class="ph">{img_tag(pg, p["img"], p["name"])}</div>
 <div class="bd"><span class="tag">{E(CAT[p["cat"]]["short"])}</span><h3>{E(p["short"])}</h3><p>{E(p["lead"])}</p><span class="more">View specs →</span></div></a>'''
+
+def _product_filter_tags(p):
+    text = f'{p["slug"]} {p["cat"]} {p["name"]} {p["applications"]}'.lower()
+    tags = []
+    if any(k in text for k in ("powder", "flour", "coffee", "spice", "protein")):
+        tags.append("powder")
+    if any(k in text for k in ("granule", "snack", "weigher", "sugar", "nut", "chip", "stick")):
+        tags.append("granule")
+    if any(k in text for k in ("liquid", "sauce", "paste", "ketchup", "honey", "oil")):
+        tags.append("liquid")
+    if "flow-wrap" in p["slug"] or any(k in text for k in ("bakery", "bread", "candy", "biscuit")):
+        tags.append("solid")
+    if p["cat"] in ("filling-capping-lines", "weighing-bagging-auxiliary-equipment"):
+        tags.append("bulk")
+    return " ".join(tags)
+
+def catalog_card(pg, p, idx):
+    specs = "".join(f'<li><strong>{E(k)}:</strong> {E(v)}</li>' for k, v in p.get("facts", [])[:2])
+    search_hay = f'{p["name"]} {p["short"]} {p["models"]} {p["applications"]} {CAT[p["cat"]]["name"]}'.lower()
+    return f'''<article class="card pcard" data-order="{idx}" data-cat="{E(p["cat"])}" data-cat-name="{E(CAT[p["cat"]]["short"])}" data-name="{E(p["short"].lower())}" data-tags="{E(_product_filter_tags(p))}" data-search="{E(search_hay)}"><a class="ph" href="{pg.rel("products/"+p["slug"])}">{img_tag(pg, p["img"], p["name"])}</a>
+<div class="bd"><div class="pcard-top"><span class="tag">{E(CAT[p["cat"]]["short"])}</span><span class="pcard-model">{E(p["models"])}</span></div>
+<h3><a href="{pg.rel("products/"+p["slug"])}">{E(p["short"])}</a></h3>
+<ul class="pcard-specs">{specs}</ul>
+<div class="pcard-actions"><a class="more" style="margin-top:0;padding-top:0" href="{pg.rel("products/"+p["slug"])}">View specs →</a><a class="btn-mini" href="#quote" data-quote-machine="{E(p["name"])}">Get quote</a></div></div></article>'''
+
+def catalog_sidebar(pg, active_cat=""):
+    all_cur = ' aria-current="page"' if not active_cat else ""
+    cat_lis = [f'<li><a href="{pg.rel("products")}"{all_cur}><span>All Packing Machines</span><span class="cnt">{len(PRODUCTS)}</span></a></li>']
+    for c in CATEGORIES:
+        cnt = sum(1 for p in PRODUCTS if p["cat"] == c["slug"])
+        cur = ' aria-current="page"' if active_cat == c["slug"] else ""
+        cat_lis.append(f'<li><a href="{pg.rel("products/"+c["slug"])}"{cur}><span>{E(c["short"])}</span><span class="cnt">{cnt}</span></a></li>')
+    app_map = {a["slug"]: a for a in APPLICATIONS}
+    side_apps = ["food-packaging-line", "powder-packing-solutions", "snack-granule-packing-solutions",
+                 "liquid-sauce-packing-solutions", "protein-powder-packing-solutions", "ketchup-sauce-sachet-packing-solutions"]
+    app_lis = "".join(f'<li><a href="{pg.rel("applications/"+s)}"><span>{E(app_map[s]["name"])}</span></a></li>' for s in side_apps if s in app_map)
+    app_lis += f'<li><a href="{pg.rel("applications")}"><span>All Applications →</span></a></li>'
+    return f'''<aside class="cat-side" aria-label="Product catalog navigation">
+<details class="side-box" open data-side="cats"><summary>Product Categories</summary><ul class="side-list">{"".join(cat_lis)}</ul></details>
+<details class="side-box" open data-side="apps"><summary>Popular Solutions</summary><ul class="side-list">{app_lis}</ul></details>
+<div class="side-box"><div class="side-cta"><h3>Need a recommendation?</h3><p>Send your product, pack weight and speed for a 24 h quote &amp; free sample test video.</p><a class="btn btn-primary" href="#quote">Get a Free Quote</a><a class="btn btn-ghost" href="{wa_link("Packing machine recommendation")}" rel="nofollow" data-track="whatsapp_sidebar">WhatsApp Us</a></div></div>
+</aside>'''
 
 HOME_CAT_LINKS = {
     "multi-lane-sachet-stick-pack-machines": [
@@ -548,21 +650,37 @@ def build_home():
 
 def build_products_hub():
     pg = Page("products")
-    blocks = ""
-    for c in CATEGORIES:
-        items = "".join(product_card(pg, p) for p in PRODUCTS if p["cat"] == c["slug"])
-        blocks += f'''<section style="padding:36px 0"><div class="wrap"><h2><a href="{pg.rel("products/"+c["slug"])}" style="text-decoration:none">{E(c["name"])}</a></h2>
-<p class="muted prose">{E(c["summary"])}</p><div class="grid g3" style="margin-top:20px">{items}</div></div></section>'''
+    cards = "".join(catalog_card(pg, p, i) for i, p in enumerate(PRODUCTS))
     hub_faqs = [
         ("Which automatic packing machine fits my bag format and product?", "Multi-lane machines pack 1–50 g sachets and stick packs at 20–40 cuts/lane/min; vertical form fill seal (VFFS) systems pack 30 g–5 kg+ bags from roll film; rotary premade-pouch machines handle zipper and stand-up doypacks; flow wrappers handle solid items; filling lines handle bottles and jars."),
         ("What is the difference between a vertical form fill seal system and a premade pouch machine?", "A vertical form fill seal (VFFS) system forms bags directly from roll film for the lowest packaging cost per bag and speeds up to 70 bags/min. A premade pouch machine fills ready-made zipper, flat-bottom or spout pouches at 16–50 bags/min for retail shelf presentation."),
         ("Are FOOD LINE packing machines built with SUS304/316L and covered by warranty?", "Yes. Food-contact parts are built in SUS304 stainless steel, with SUS316L optional for salty, acidic or corrosive products. Every machine is run-tested with your sample before shipment and backed by an 18-month warranty (wear parts excluded) plus lifetime technical support."),
     ]
-    body = crumbs_html(pg, [("Home", ""), ("Products", "products")]) + f'''
-<section style="padding-bottom:12px"><div class="wrap"><div class="prose"><h1>Automatic Packing Machines &amp; Vertical Form Fill Seal System</h1>
+    body = f'''<section class="cat-hero"><div class="wrap">{crumbs_html(pg, [("Home", ""), ("Products", "products")])}
+<div class="prose" style="margin-top:8px"><h1>Automatic Packing Machines &amp; Vertical Form Fill Seal System</h1>
 <div class="answer"><p>{E(B)} manufactures {len(PRODUCTS)} automatic packing machines across {len(CATEGORIES)} equipment categories: multi-lane sachet and stick-pack machines, our <a href="{pg.rel("products/vertical-form-fill-seal-packing-machine")}">vertical form fill seal system</a>, <a href="{pg.rel("products/premade-pouch-packing-machine")}">automated pouch packaging equipment</a>, horizontal flow wrappers, bottle filling lines, 25 kg bagging lines and <a href="{pg.rel("products/packing-machine-auxiliary-equipment")}">check weigher machines</a>. Built in SUS304 / SUS316L with an 18-month warranty.</p></div></div>
 <div class="cta-row"><a class="btn btn-primary" href="#quote">Get a free quote in 24 h</a><a class="btn btn-ghost" href="{wa_link("Automatic packing machine quote")}" rel="nofollow" data-track="whatsapp_products_hub">WhatsApp us</a></div>{trust_bar()}</div></section>
-{blocks}<section class="alt" style="padding:36px 0"><div class="wrap prose"><h2>FAQ about our automatic packing machines</h2>{faq_html(hub_faqs)}</div></section>
+<section style="padding:32px 0 48px"><div class="wrap"><div class="catalog-layout">{catalog_sidebar(pg, "")}
+<div class="cat-main">
+<form class="cat-search" id="cat-search-form" role="search">
+<input id="cat-q" type="search" aria-label="Search packing machines" placeholder="Search by product, model or pack type (e.g. coffee, ketchup, FL-V420, pouch)…">
+<button class="btn btn-primary" type="submit">Search</button>
+<button class="btn btn-ghost" type="button" id="cat-reset">Reset</button>
+</form>
+<div class="cat-chips" role="group" aria-label="Filter by product type">
+<button class="chip is-active" type="button" data-filter="all">All ({len(PRODUCTS)})</button>
+<button class="chip" type="button" data-filter="powder">Powder</button>
+<button class="chip" type="button" data-filter="granule">Granule &amp; Snack</button>
+<button class="chip" type="button" data-filter="liquid">Liquid &amp; Sauce</button>
+<button class="chip" type="button" data-filter="solid">Solid &amp; Flow Wrap</button>
+<button class="chip" type="button" data-filter="bulk">Bottles &amp; Bulk</button>
+</div>
+<div class="cat-meta"><span id="cat-count">Showing {len(PRODUCTS)} of {len(PRODUCTS)} machines</span>
+<label class="cat-sort-wrap"><span>Sort by</span><select id="cat-sort"><option value="featured">Featured</option><option value="name">Name (A–Z)</option><option value="cat">Category</option></select></label></div>
+<div class="cat-grid" id="cat-grid">{cards}</div>
+<div class="cat-empty" id="cat-empty" hidden><p><strong>No machines match your filter.</strong> Try clearing your search or send your product details below for a custom recommendation.</p><button class="btn btn-ghost" type="button" id="cat-empty-reset">Show all {len(PRODUCTS)} machines</button></div>
+</div></div></div></section>
+<section class="alt" style="padding:36px 0"><div class="wrap prose"><h2>FAQ about our automatic packing machines</h2>{faq_html(hub_faqs)}</div></section>
 <section><div class="wrap">{quote_form(pg)}</div></section>'''
     schema = [crumbs_ld([("Home", ""), ("Products", "products/")]),
               {"@type": "ItemList", "name": "Automatic Packing Machines & Vertical Form Fill Seal System", "numberOfItems": len(PRODUCTS),
@@ -575,7 +693,7 @@ def build_products_hub():
 def build_category(c):
     pg = Page("products/" + c["slug"])
     items = [p for p in PRODUCTS if p["cat"] == c["slug"]]
-    cards = "".join(product_card(pg, p) for p in items)
+    cards = "".join(catalog_card(pg, p, i) for i, p in enumerate(items))
     rows = "".join(f'<tr><td><a href="{pg.rel("products/"+p["slug"])}">{E(p["short"])}</a></td><td>{E(p["models"])}</td>' + "".join(f"<td><span class=\"muted\">{E(k)}:</span> {E(v)}</td>" for k, v in p["facts"][:2]) + "</tr>" for p in items)
     extra = ""
     if c.get("sections") or c.get("faq"):
@@ -587,8 +705,9 @@ def build_category(c):
 <div class="answer"><p>{E(c["summary"])}</p></div><p>{E(c["intro"])}</p>
 <div class="cta-row"><a class="btn btn-primary" href="#quote">Ask for a recommendation</a><a class="btn btn-ghost" href="{wa_link(c["name"])}" rel="nofollow" data-track="whatsapp_category">WhatsApp us</a></div>{trust_bar()}</div>
 <div class="hero-img">{img_tag(pg, c["img"], c["name"], eager=True)}</div></div></section>
-<section class="alt" style="padding:40px 0"><div class="wrap"><h2>Models in this range</h2><div class="grid g3" style="margin-top:20px">{cards}</div>
-<h3 style="margin-top:36px">Quick comparison</h3><div class="tbl"><table><thead><tr><th>Machine</th><th>Models</th><th>Highlight</th><th>Highlight</th></tr></thead><tbody>{rows}</tbody></table></div></div></section>
+<section class="alt" style="padding:36px 0"><div class="wrap"><div class="catalog-layout">{catalog_sidebar(pg, c["slug"])}
+<div class="cat-main"><h2 style="margin-bottom:16px">Models in this range ({len(items)})</h2><div class="cat-grid">{cards}</div>
+<h3 style="margin-top:32px">Quick comparison</h3><div class="tbl"><table><thead><tr><th>Machine</th><th>Models</th><th>Highlight</th><th>Highlight</th></tr></thead><tbody>{rows}</tbody></table></div></div></div></div></section>
 {extra}
 <section style="padding-top:0"><div class="wrap">{quote_form(pg)}</div></section>'''
     schema = [crumbs_ld([("Home", ""), ("Products", "products/"), (c["short"], "products/" + c["slug"] + "/")]),
